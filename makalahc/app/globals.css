@@ -19,10 +19,12 @@
   --color-deep: #163172;
   --color-muted: #4a5f82;
   --color-mist: #d6e4f0;
-  /* Newsreader for display, Plex for text and numbers. Loaded in layout.tsx. */
-  --font-display: var(--font-display-src), Georgia, "Times New Roman", serif;
+  /* Montserrat display, Jakarta Sans text, Poppins labels. Loaded in layout.tsx.
+     The --font-mono name stays because every measurement and folio already asks
+     for it; only the face behind it changed to Poppins. */
+  --font-display: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans-src), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono-src), ui-monospace, "Cascadia Mono", monospace;
+  --font-mono: var(--font-mono-src), var(--font-sans-src), ui-sans-serif, system-ui, sans-serif;
   /* Isi kertas makalah: satu-satunya font yang menyamai hasil ekspor. */
   --font-paper: "Times New Roman", Times, serif;
 }

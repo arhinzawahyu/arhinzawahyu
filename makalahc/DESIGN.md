@@ -37,9 +37,9 @@ Kertas makalah tetap putih; pemisahnya bayangan bertinta toska `rgba(23,107,135,
 
 ## Tipografi
 
-- Judul: **Newsreader** (300/400/500, italic asli). Satu-satunya serif di daftar yang punya optical size dan italic sungguhan; italic itulah yang membawa semua penekanan di halaman.
-- Isi: **IBM Plex Sans**. Dibuat untuk antarmuka padat teks; Inter terasa seperti UI produk generik di sebelah naskah.
-- Label, folio, angka: **IBM Plex Mono**. Angka yang ditulis sebagai nilai pasti (4 cm, 12 pt, 210 x 297 mm) memakai huruf lebar tetap.
+- Judul: **Montserrat** (400/500/600), geometric dengan irama kapital lebar. Sanggup memegang headline 5,6rem tanpa terlihat diregangkan.
+- Isi: **Plus Jakarta Sans**. Digambar untuk antarmuka padat teks berbahasa Indonesia.
+- Label, folio, angka: **Poppins**. Satu keluarga geometris dengan display, jadi anotasi kecil terbaca sebagai satu suara. Token `--font-mono` dipertahankan (semua pengukuran dan folio sudah memanggilnya), hanya wajahnya berganti.
 - Isi kertas: `--font-paper` = Times New Roman, satu-satunya font yang menyamai hasil ekspor. Preview tidak memakai huruf display.
 - Label kecil huruf kapital berjarak lebar (`.label`), ukuran 11px, dipakai untuk penanda teknis: "Contoh tampilan", "hal. 1", "Tahap 01". Di `@layer components` supaya utility `text-[8px]` dan `tracking-*` bisa menimpanya.
 

@@ -1,30 +1,27 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { Montserrat, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import "./globals.css";
 
-// Display: Newsreader, an editorial serif with optical sizes and a real italic.
-// Nothing else in this category ships with both, and the italic carries every
-// emphasis on the page, so the pairing is not decorative.
-const display = Newsreader({
+// Display: Montserrat, geometric with a wide, confident caps rhythm. It holds a
+// 5.6rem headline without looking stretched, which the humanist faces do not.
+const display = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   variable: "--font-display-src",
   display: "swap",
 });
 
-// Body: Plex Sans, drawn for text-heavy academic interfaces. Inter was the
-// default reach and reads as generic product UI next to a manuscript.
-const sans = IBM_Plex_Sans({
+// Body: Plus Jakarta Sans, drawn for dense Indonesian-language interfaces.
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-sans-src",
   display: "swap",
 });
 
-// Utility: measurements, folios, DOI, spec labels. Mono is the honest face for
-// numbers that are stated as exact values (4 cm, 12 pt, 210 x 297 mm).
-const mono = IBM_Plex_Mono({
+// Labels, folios, measurements: Poppins. Same geometric family as the display,
+// so the small caps annotations read as part of one voice.
+const mono = Poppins({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-mono-src",
