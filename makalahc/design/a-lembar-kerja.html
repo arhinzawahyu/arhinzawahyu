@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>A. Lembar kerja</title>
+<link rel="stylesheet" href="./base.css" />
+<style>
+  .shell { display: grid; grid-template-columns: 1fr 600px; height: 100%; }
+
+  .left {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 52px 0 52px 96px;
+  }
+
+  .mid { align-self: center; max-width: 560px; }
+  .mid h1 { font-size: 78px; }
+  .mid .sub { margin: 26px 0 0; }
+
+  .cta { margin-top: 40px; display: flex; align-items: center; gap: 28px; }
+
+  .spec { display: flex; gap: 10px; }
+
+  .right {
+    position: relative;
+    border-left: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+  }
+  .right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(58% 52% at 50% 42%, rgba(47, 47, 228, 0.16), transparent 72%);
+  }
+
+  .paper {
+    position: relative;
+    width: 452px;
+    height: 650px;
+    padding: 56px 56px;
+    font-size: 13.5px;
+    line-height: 1.88;
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="left">
+      <div class="wordmark">Makalahin</div>
+
+      <div class="mid">
+        <h1>Makalah rapi,<br />tanpa <em>begadang</em>.</h1>
+        <p class="sub">Kerangka, isi per bab, referensi dari Crossref, dan ekspor PDF serta DOCX sesuai format kampus.</p>
+        <div class="cta">
+          <a class="btn" href="#">Lihat contoh format</a>
+          <a class="link" href="#">Ikuti alur kerjanya</a>
+        </div>
+      </div>
+
+      <div class="spec mono">A4 &middot; margin 4-4-3-3 cm &middot; Times New Roman 12 pt &middot; spasi 1,5</div>
+    </div>
+
+    <div class="right">
+      <div class="paper">
+        <div class="t">BAB I</div>
+        <div class="t">PENDAHULUAN</div>
+
+        <p class="h">1.1 Latar Belakang</p>
+        <p class="indent">Perkembangan teknologi informasi mengubah cara penyusunan karya tulis ilmiah di perguruan tinggi. Penulisan manual memakan waktu lebih lama<span class="caret"></span></p>
+        <p class="indent">Temuan ini sejalan dengan penelitian (Sari, 2023) yang menekankan peran otomatisasi pada tahap penyuntingan naskah.</p>
+
+        <p class="h">1.2 Rumusan Masalah</p>
+        <p class="indent">Berdasarkan latar belakang tersebut, rumusan masalah penelitian ini adalah bagaimana otomatisasi penyuntingan memengaruhi waktu penyusunan makalah mahasiswa.</p>
+
+        <p class="indent">Penelitian ini bertujuan mengukur pengaruh otomatisasi terhadap waktu penyuntingan dan ketepatan sitasi.</p>
+
+        <div class="ref">Sari, D. (2023). Otomatisasi penyuntingan naskah. <i>Jurnal Bahasa</i>, 12(2), 145&ndash;160.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

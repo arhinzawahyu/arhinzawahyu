@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>C. Indeks jurnal</title>
+<link rel="stylesheet" href="./base.css" />
+<style>
+  body { position: relative; }
+
+  .page {
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 96px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-family: var(--serif); font-size: 21px; letter-spacing: 0.01em; }
+  nav { display: flex; gap: 28px; font-size: 13px; color: var(--quiet); }
+  nav .on { color: var(--fg); }
+
+  main { display: grid; grid-template-columns: 1fr 336px; }
+
+  .index { padding: 62px 96px 0; border-right: 1px solid var(--line); }
+
+  h1 { font-size: 74px; }
+
+  .sub { margin: 24px 0 0; width: 480px; }
+
+  .rows { margin-top: 46px; }
+  .row {
+    display: grid;
+    grid-template-columns: 36px 1fr 168px;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .row .n { font-family: var(--mono); font-size: 11px; color: var(--quiet); }
+  .row .h { font-family: var(--serif); font-size: 25px; letter-spacing: -0.01em; }
+  .row .d { font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+  .row.act .h { color: var(--accent); }
+
+  .side { padding: 62px 40px 0 40px; display: flex; flex-direction: column; }
+
+  .side .paper {
+    margin-top: 16px;
+    padding: 26px 24px;
+    font-size: 11.5px;
+    line-height: 1.85;
+  }
+  .side .paper .t { font-size: 12.5px; }
+  .side .paper .caret { height: 11px; }
+
+  .side .note { margin-top: 16px; }
+
+  .side .go {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--fg);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+  }
+  .side .go span { color: var(--quiet); font-family: var(--mono); font-size: 11px; }
+
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 96px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Makalahin</div>
+      <nav><span class="on">Cara kerja</span><span>Format</span><span>Masuk</span></nav>
+    </header>
+
+    <main>
+      <div class="index">
+        <h1>Makalah rapi,<br />tanpa <em>begadang</em>.</h1>
+        <p class="sub">Kerangka, isi per bab, referensi dari Crossref, dan ekspor PDF serta DOCX sesuai format kampus.</p>
+
+        <div class="rows">
+          <div class="row act">
+            <div class="n">01</div>
+            <div class="h">Kerangka bab disusun lebih dulu</div>
+            <div class="d">Bab I sampai V beserta subbab, mengikuti format kampus.</div>
+          </div>
+          <div class="row">
+            <div class="n">02</div>
+            <div class="h">Isi ditulis per bab</div>
+            <div class="d">Satu bab satu permintaan, hasil masuk ke halaman.</div>
+          </div>
+          <div class="row">
+            <div class="n">03</div>
+            <div class="h">Referensi dari Crossref</div>
+            <div class="d">DOI dan penulis asli, daftar pustaka APA 7.</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="label">Contoh halaman</div>
+        <div class="paper">
+          <div class="t">BAB I</div>
+          <div class="t">PENDAHULUAN</div>
+          <p class="h">1.1 Latar Belakang</p>
+          <p class="indent">Perkembangan teknologi informasi mengubah cara penyusunan karya tulis ilmiah di perguruan tinggi. Penulisan manual memakan waktu lebih lama<span class="caret"></span></p>
+          <p class="indent">Temuan ini sejalan dengan penelitian (Sari, 2023) yang menekankan peran otomatisasi pada tahap penyuntingan naskah.</p>
+        </div>
+        <div class="note mono">A4 &middot; 4-4-3-3 cm &middot; TNR 12 pt &middot; 1,5</div>
+        <a class="go" href="#">Lihat contoh format <span>PDF</span></a>
+      </aside>
+    </main>
+
+    <footer>
+      <span class="mono">Makalahin &middot; 2026</span>
+      <span class="mono">Sitasi dari Crossref &middot; APA 7</span>
+    </footer>
+  </div>
+</body>
+</html>

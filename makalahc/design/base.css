@@ -1,0 +1,147 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --night: #080616;
+  --surface: #1a1953;
+  --ink: #2f2fe4;
+
+  --fg: #e9ecfb;
+  --accent: #a9b4ff;
+  --quiet: #9ba2c7;
+
+  --line: rgba(169, 180, 255, 0.16);
+  --line-soft: rgba(169, 180, 255, 0.08);
+
+  --paper: #ffffff;
+  --paper-ink: #163172;
+  --paper-quiet: #4a5f82;
+
+  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--fg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 84px;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+h1 em { font-style: normal; color: var(--accent); }
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.sub {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--quiet);
+  max-width: 46ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link {
+  font-size: 14px;
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  color: var(--quiet);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.wordmark::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--ink);
+}
+
+/* kertas makalah: satu-satunya permukaan terang di halaman */
+.paper {
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: "Times New Roman", Times, serif;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 40px 80px -48px #000;
+}
+.paper .t {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.paper p { margin: 0 0 12px; }
+.paper .indent { text-indent: 22px; }
+.paper .h { margin-top: 22px; }
+.paper .caret {
+  display: inline-block;
+  width: 2px;
+  height: 15px;
+  background: var(--ink);
+  vertical-align: -2px;
+  margin-left: 1px;
+}
+.paper .ref {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid #e4ecf5;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--paper-quiet);
+}

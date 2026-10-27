@@ -1,0 +1,39 @@
+/* Light-trail rain behind the hero.
+   Adapted from uiverse.io SelfMadeSystem/sweet-dolphin-36 (MIT).
+   ponytail: 14 trails instead of the original 39, transform-only animation, and
+   the ::after backdrop-filter (blur 1em, brightness 6) is dropped.
+   Shape is a real element per trail, not a stretched gradient: the gradient
+   version rendered as long vertical rules crossing the headline.
+   Upgrade path: raise the count in page.tsx if it reads too sparse. */
+
+.pattern-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.18;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%);
+}
+
+.pattern-rain span {
+  position: absolute;
+  top: -90px;
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, transparent, rgba(23, 107, 135, 0.5));
+  animation: rain-fall 11s linear infinite;
+  will-change: transform;
+}
+
+@keyframes rain-fall {
+  to {
+    transform: translateY(900px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pattern-rain span {
+    animation: none;
+  }
+}
