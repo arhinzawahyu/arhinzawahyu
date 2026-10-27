@@ -50,7 +50,7 @@ export default function Motion() {
       el.style.inset = "1.25rem";
       el.style.display = "flex";
       el.style.flexDirection = "column";
-      el.style.justifyContent = "center";
+      el.style.justifyContent = "flex-start";
     });
     showStage(0);
 

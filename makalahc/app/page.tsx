@@ -1,12 +1,4 @@
-import {
-  ArrowDown,
-  Books,
-  CheckSquare,
-  Files,
-  List,
-  MagnifyingGlass,
-  PencilSimpleLine,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowDown, List, MagnifyingGlass, PencilSimpleLine } from "@phosphor-icons/react/dist/ssr";
 import Motion from "@/components/landing/Motion";
 
 const typed = "Perkembangan teknologi informasi mengubah cara penyusunan karya tulis ilmiah di perguruan tinggi.";
@@ -33,34 +25,21 @@ const stages = [
   },
 ];
 
-const specs = [
-  ["Kertas", "A4, 210 x 297 mm"],
-  ["Margin", "4-4-3-3 cm"],
-  ["Font isi", "Times New Roman 12 pt"],
-  ["Spasi", "1,5"],
-  ["Sitasi", "APA 7"],
-  ["Ekspor", "PDF, DOCX"],
-];
-
 const features = [
   {
-    icon: Books,
     name: "Sitasi yang bisa dicek",
     body: "Setiap referensi datang dari Crossref: DOI, penulis, tahun, dan jurnal asli. Kalau datanya tidak ada, referensi tidak masuk daftar pustaka. Model bahasa tidak diberi tugas mengarang sitasi.",
     sample: "Sari, D. (2023). Otomatisasi penyuntingan naskah. Jurnal Bahasa, 12(2), 145-160.",
   },
   {
-    icon: PencilSimpleLine,
     name: "Tulis per bab",
     body: "Hasil AI masuk ke bab yang sedang dibuka, kata demi kata, dan bisa dihentikan kapan saja.",
   },
   {
-    icon: CheckSquare,
     name: "Proofread tanpa ubah makna",
     body: "Ejaan, istilah, dan urutan bab diperiksa. Kalimat asli tetap terlihat berdampingan.",
   },
   {
-    icon: Files,
     name: "PDF dan DOCX",
     body: "A4, margin 4-4-3-3 cm, Times New Roman 12 pt, spasi 1,5. Angka margin sama dengan preview di layar.",
   },
@@ -171,60 +150,66 @@ export default function Landing() {
                 Ikuti alur kerjanya
               </a>
             </div>
-            <p data-hero className="mt-8 max-w-[42ch] text-[13px] leading-relaxed text-fg-muted">
-              Login Google belum dibuka. Sementara ini, telusuri dulu cara kerja dan format hasilnya.
-            </p>
           </div>
 
-          <figure data-parallax="-0.1" className="relative w-full md:-mr-14 lg:-mr-24">
-            <div className="relative">
-              <TrimMarks />
-              <div className="sheet relative px-6 py-5 font-paper text-deep sm:px-8 sm:py-6">
-                <div className="flex items-baseline justify-between border-b border-[rgba(22,49,114,0.14)] pb-2">
-                  <span className="label text-[8px] tracking-[0.2em] text-muted">Contoh tampilan</span>
-                  <span className="font-mono text-[9px] text-muted">hal. 1</span>
-                </div>
+          <figure data-parallax="-0.1" className="relative w-full">
+            <div className="relative mx-auto flex w-full max-w-[20rem] items-stretch gap-3 md:ml-auto md:mr-0">
+              <div aria-hidden className="relative w-2.5 shrink-0">
+                <span className="ruler absolute inset-0" />
+                <span className="label absolute right-full top-0 mr-1.5 -translate-y-1/2 text-[8px] text-muted">
+                  0
+                </span>
+                <span className="label absolute bottom-0 right-full mr-1.5 translate-y-1/2 text-[8px] text-muted">
+                  297
+                </span>
+              </div>
 
-                <p className="mt-7 text-center text-[11px] font-bold leading-tight tracking-[0.09em]">BAB I</p>
-                <p className="text-center text-[11px] font-bold leading-tight tracking-[0.09em]">PENDAHULUAN</p>
+              <div className="relative flex-1">
+                <TrimMarks />
+                <div className="sheet relative aspect-[1/1.414] font-paper text-deep">
+                  <div className="absolute inset-[8%_7%_6%] flex flex-col">
+                    <div className="flex items-baseline justify-between border-b border-[rgba(22,49,114,0.14)] pb-2">
+                      <span className="label text-[8px] tracking-[0.2em] text-muted">Contoh tampilan</span>
+                      <span className="font-mono text-[9px] text-muted">hal. 1</span>
+                    </div>
 
-                <p className="mt-6 text-[10px] font-bold">1.1 Latar Belakang</p>
-                <p data-typing className="caret mt-1.5 text-[10.5px] leading-[1.95] [text-indent:16px]">
-                  {typed}
-                </p>
-                <p className="mt-2.5 text-[10.5px] leading-[1.95] [text-indent:16px]">
-                  Temuan ini sejalan dengan penelitian (Sari, 2023)
-                  <sup className="text-[7px]">1</sup> yang menekankan peran otomatisasi pada tahap penyuntingan naskah.
-                </p>
+                    <p className="mt-6 text-center text-[11px] font-bold leading-tight tracking-[0.09em]">BAB I</p>
+                    <p className="text-center text-[11px] font-bold leading-tight tracking-[0.09em]">PENDAHULUAN</p>
 
-                <div className="mt-8 border-t border-[rgba(22,49,114,0.14)] pt-2">
-                  <p className="text-[8.5px] leading-[1.6] text-muted">
-                    <sup>1</sup> Metadata dan DOI diverifikasi di Crossref, bukan disusun model bahasa.
-                  </p>
+                    <p className="mt-5 text-[10px] font-bold">1.1 Latar Belakang</p>
+                    <p data-typing className="caret mt-1.5 text-[10.5px] leading-[1.95] [text-indent:16px]">
+                      {typed}
+                    </p>
+                    <p className="mt-2.5 text-[10.5px] leading-[1.95] [text-indent:16px]">
+                      Temuan ini sejalan dengan penelitian (Sari, 2023)
+                      <sup className="text-[7px]">1</sup> yang menekankan peran otomatisasi pada tahap penyuntingan
+                      naskah.
+                    </p>
+
+                    <div className="mt-auto border-t border-[rgba(22,49,114,0.14)] pt-2">
+                      <p className="text-[8.5px] leading-[1.6] text-muted">
+                        <sup>1</sup> Metadata dan DOI diverifikasi di Crossref, bukan disusun model bahasa.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-            <figcaption className="label mt-5 text-fg-muted">Galley proof, bukan makalah nyata</figcaption>
+            <figcaption className="label mx-auto mt-6 max-w-[20rem] text-fg-muted md:ml-auto md:mr-0 md:text-right">
+              Galley proof, bukan makalah nyata
+            </figcaption>
           </figure>
         </div>
-      </section>
-
-      <section aria-label="Spesifikasi format" className="border-b border-line bg-surface">
-        <dl className="mx-auto grid max-w-[76rem] grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-6">
-          {specs.map(([k, v]) => (
-            <div key={k} className="bg-surface px-5 py-4">
-              <dt className="label text-fg-muted">{k}</dt>
-              <dd className="mt-1.5 font-mono text-[12.5px] text-fg">{v}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section id="alur" className="bg-surface">
         <div className="mx-auto grid max-w-[76rem] gap-16 px-5 py-24 md:grid-cols-[1fr_22rem] md:gap-20 md:py-28">
           <div>
-            <p className="label text-fg-muted">Cara kerja</p>
-            <h2 className="mt-4 max-w-[20ch] font-display text-[clamp(2rem,4.2vw,3.1rem)] leading-[1.02] tracking-[-0.02em] text-fg">
+            <div className="flex items-baseline justify-between gap-6 border-b border-line pb-2">
+              <p className="label text-fg-muted">Cara kerja</p>
+              <p className="label text-fg-muted">hal. 02</p>
+            </div>
+            <h2 className="mt-8 max-w-[20ch] font-display text-[clamp(2rem,4.2vw,3.1rem)] leading-[1.02] tracking-[-0.02em] text-fg">
               Tiga tahap, satu halaman.
             </h2>
             <ol className="mt-10 border-t border-line" data-steps>
@@ -243,9 +228,20 @@ export default function Landing() {
           </div>
 
           <div className="md:sticky md:top-24 md:self-start">
-            <div className="relative mx-auto max-w-[22rem]">
-              <TrimMarks />
-              <div data-visuals className="sheet pattern-grid-tight relative h-[25rem] overflow-hidden">
+            <div className="mx-auto flex w-full max-w-[21rem] items-stretch gap-3">
+              <div aria-hidden className="relative w-2.5 shrink-0">
+                <span className="ruler absolute inset-0" />
+                <span className="label absolute right-full top-0 mr-1.5 -translate-y-1/2 text-[8px] text-muted">
+                  0
+                </span>
+                <span className="label absolute bottom-0 right-full mr-1.5 translate-y-1/2 text-[8px] text-muted">
+                  297
+                </span>
+              </div>
+
+              <div className="relative flex-1">
+                <TrimMarks />
+                <div data-visuals className="sheet pattern-grid-tight relative aspect-[1/1.414] overflow-hidden">
                 <div data-visual="outline">
                   <p className="label text-[9px] text-muted">Tahap 01, kerangka</p>
                   <ul className="mt-4 space-y-2 font-paper text-[13px] text-deep">
@@ -299,35 +295,37 @@ export default function Landing() {
                   <span>Contoh tampilan</span>
                   <span>hal. 1</span>
                 </div>
+                </div>
               </div>
             </div>
-            <p className="label mt-5 text-center text-fg-muted">Pratinjau berubah mengikuti tahap</p>
+            <p className="label mt-6 text-center text-fg-muted">Pratinjau berubah mengikuti tahap</p>
           </div>
         </div>
       </section>
 
       <section id="fitur" className="border-t border-line bg-surface">
         <div className="mx-auto max-w-[76rem] px-5 py-24 md:py-28">
-          <p data-reveal className="label text-fg-muted">Yang dikerjakan</p>
+          <div data-reveal className="flex items-baseline justify-between gap-6 border-b border-line pb-2">
+            <p className="label text-fg-muted">Yang dikerjakan</p>
+            <p className="label text-fg-muted">hal. 03</p>
+          </div>
           <h2
             data-reveal
-            className="mt-4 max-w-[26ch] font-display text-[clamp(2rem,4.2vw,3.1rem)] leading-[1.02] tracking-[-0.02em] text-fg"
+            className="mt-8 max-w-[26ch] font-display text-[clamp(2rem,4.2vw,3.1rem)] leading-[1.02] tracking-[-0.02em] text-fg"
           >
             Yang benar-benar membantu, bukan hiasan.
           </h2>
 
           <dl className="mt-12 border-t border-line">
-            {features.map((f) => (
+            {features.map((f, i) => (
               <div
                 key={f.name}
                 data-reveal
-                className="grid gap-2 border-b border-line py-7 md:grid-cols-[15rem_1fr] md:gap-12"
+                className="grid gap-2 border-b border-line py-7 md:grid-cols-[16rem_1fr] md:gap-12"
               >
-                <dt>
-                  <span className="flex items-center gap-2.5 font-display text-[1.2rem] leading-snug text-fg">
-                    <f.icon size={18} weight="fill" className="shrink-0 text-fg" aria-hidden />
-                    {f.name}
-                  </span>
+                <dt className="flex items-baseline gap-3">
+                  <span className="label shrink-0 text-fg-muted">{`0${i + 1}`}</span>
+                  <span className="font-display text-[1.2rem] leading-snug text-fg">{f.name}</span>
                 </dt>
                 <dd className="max-w-[62ch] text-[15px] leading-[1.7] text-fg-muted">
                   {f.body}
