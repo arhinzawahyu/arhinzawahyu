@@ -3,6 +3,7 @@ import {
   Books,
   CheckSquare,
   Files,
+  List,
   MagnifyingGlass,
   PencilSimpleLine,
 } from "@phosphor-icons/react/dist/ssr";
@@ -65,6 +66,12 @@ const features = [
   },
 ];
 
+const nav = [
+  ["#alur", "Cara kerja"],
+  ["#fitur", "Yang dikerjakan"],
+  ["#format", "Format"],
+] as const;
+
 const TrimMarks = () => (
   <span aria-hidden className="crop-marks absolute inset-0">
     <i />
@@ -79,22 +86,46 @@ export default function Landing() {
     <main className="overflow-x-clip">
       <Motion />
 
-      <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
+      <header data-running-head className="running-head sticky top-0 z-40 border-b border-line">
         <nav className="mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-5 py-3">
           <a href="#atas" className="flex items-baseline gap-2.5">
             <span className="font-display text-[19px] leading-none tracking-tight text-fg">Makalahin</span>
+            <span className="label hidden text-[9px] text-fg-muted sm:inline">pratinjau</span>
           </a>
+
           <div className="label hidden items-center gap-7 text-fg-muted md:flex">
-            <a href="#alur" className="hover:text-fg">Cara kerja</a>
-            <a href="#fitur" className="hover:text-fg">Yang dikerjakan</a>
-            <a href="#format" className="hover:text-fg">Format</a>
+            {nav.map(([href, text]) => (
+              <a key={href} href={href} data-nav className="navlink hover:text-fg">
+                {text}
+              </a>
+            ))}
           </div>
-          <a href="#mulai" className="btn3d btn3d-sm">Masuk</a>
+
+          <div className="flex items-center gap-2">
+            <a href="#mulai" className="btn3d btn3d-sm">
+              Masuk
+            </a>
+
+            <details data-menu className="relative md:hidden">
+              <summary className="flex cursor-pointer list-none items-center border border-rule p-2.5 text-fg [&::-webkit-details-marker]:hidden">
+                <List size={17} weight="fill" aria-hidden />
+                <span className="sr-only">Daftar bagian</span>
+              </summary>
+              <div className="absolute right-0 top-full mt-2 w-52 border border-line bg-surface p-1">
+                {nav.map(([href, text]) => (
+                  <a key={href} href={href} data-nav className="label block px-3 py-2.5 text-fg-muted hover:text-fg">
+                    {text}
+                  </a>
+                ))}
+              </div>
+            </details>
+          </div>
         </nav>
+        <span data-progress aria-hidden className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-fg" />
       </header>
 
       <section id="atas" className="pattern-glow relative isolate overflow-hidden border-b border-line bg-night">
-        <div className="pattern-rain" aria-hidden>
+        <div className="pattern-rain" data-parallax="-0.15" aria-hidden>
           {rain.map((r, i) => (
             <span
               key={i}
@@ -345,7 +376,7 @@ export default function Landing() {
           </div>
 
           <div data-reveal className="w-full">
-            <div className="mx-auto flex w-full max-w-[22rem] items-stretch gap-3">
+            <div data-parallax="0.08" className="mx-auto flex w-full max-w-[22rem] items-stretch gap-3">
               <div aria-hidden className="relative w-2.5 shrink-0">
                 <span className="ruler absolute inset-0" />
                 <span className="label absolute right-full top-0 mr-1.5 -translate-y-1/2 text-[8px] text-muted">

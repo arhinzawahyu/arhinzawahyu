@@ -54,6 +54,12 @@ export default function Motion() {
     });
     showStage(0);
 
+    // A native <details> menu does not close on link click; one listener is
+    // cheaper than making the header a client component.
+    document.querySelectorAll<HTMLAnchorElement>("details[data-menu] a").forEach((a) => {
+      a.addEventListener("click", () => a.closest("details")?.removeAttribute("open"));
+    });
+
     let cleanup: (() => void) | undefined;
 
     (async () => {
@@ -117,6 +123,30 @@ export default function Motion() {
             // "top bottom" fires on create when the element is already in view;
             // "top 85%" never fires for content that can't scroll to that line.
             scrollTrigger: { trigger: el, start: "top bottom", once: true },
+          });
+        });
+
+        gsap.to("[data-progress]", {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
+        });
+
+        const head = document.querySelector<HTMLElement>("[data-running-head]");
+        ScrollTrigger.create({
+          start: 24,
+          onEnter: () => head?.setAttribute("data-scrolled", ""),
+          onLeaveBack: () => head?.removeAttribute("data-scrolled"),
+        });
+
+        document.querySelectorAll<HTMLElement>("[data-nav]").forEach((link) => {
+          const section = document.querySelector(link.getAttribute("href") ?? "null");
+          if (!section) return;
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top 60%",
+            end: "bottom 60%",
+            onToggle: (self) => link.toggleAttribute("data-active", self.isActive),
           });
         });
 

@@ -75,6 +75,42 @@ body {
   }
 }
 
+/* Running head: invisible over the hero glow, solid once the page moves. The
+   hairline under it is the reading-progress rule, not a border. */
+.running-head {
+  border-bottom-color: transparent;
+  transition:
+    background 240ms ease,
+    border-color 240ms ease;
+}
+.running-head[data-scrolled] {
+  background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  border-bottom-color: var(--color-line);
+  backdrop-filter: blur(12px);
+}
+
+/* Section links: 1px underline that grows in from the left on the current one. */
+.navlink {
+  position: relative;
+}
+.navlink::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.4rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.navlink[data-active] {
+  color: var(--color-fg);
+}
+.navlink[data-active]::after {
+  transform: scaleX(1);
+}
+
 /* Pattern source: uiverse.io Gautammsharma/perfect-insect-42 (MIT),
    recolored to this palette: 1px grid that fades out, no fill. */
 
@@ -237,7 +273,12 @@ body {
     animation: none;
   }
   .btn3d,
-  .btn3d-sm {
+  .btn3d-sm,
+  .navlink::after {
     transition: none;
+  }
+  .running-head {
+    background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+    border-bottom-color: var(--color-line);
   }
 }
