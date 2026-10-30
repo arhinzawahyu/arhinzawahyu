@@ -29,7 +29,7 @@ export default function HeroSlider({ programs }: { programs: WorkProgram[] }) {
   return (
     <div>
       <div
-        className="overflow-hidden rounded-[1.75rem] bg-primary-soft md:rounded-[2rem]"
+        className="overflow-hidden bg-primary-soft"
         ref={viewport}
         aria-roledescription="carousel"
         aria-label="Sorotan program kerja"
@@ -53,7 +53,8 @@ export default function HeroSlider({ programs }: { programs: WorkProgram[] }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent md:bg-gradient-to-r md:from-ink/80 md:via-ink/30 md:to-transparent" />
 
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 lg:p-12">
+              <div className="absolute inset-x-0 bottom-0 pb-8 md:pb-12">
+                <div className="shell">
                 <span className="inline-flex rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-primary">
                   {p.year}
                 </span>
@@ -61,20 +62,14 @@ export default function HeroSlider({ programs }: { programs: WorkProgram[] }) {
                 <p className="mt-3 line-clamp-2 max-w-md text-sm leading-relaxed text-white/85 md:line-clamp-3 md:text-base">
                   {p.description}
                 </p>
-                <a
-                  href="#agenda"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-primary hover:text-white"
-                >
-                  Selengkapnya
-                  <IconArrow className="h-4 w-4" />
-                </a>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-4">
+      <div className="shell mt-5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-1.5">
           {programs.map((p, i) => (
             <button

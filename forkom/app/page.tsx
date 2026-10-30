@@ -25,19 +25,13 @@ export default async function Home() {
 
       <main id="konten">
         {/* 1 · HERO */}
-        <section id="atas" className="relative isolate overflow-hidden bg-white pb-10 pt-28 md:pb-14 md:pt-32">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="pattern-hex absolute inset-0 opacity-25" />
-            <div className="orb left-[4%] top-[-6rem] h-64 w-64 bg-primary md:h-80 md:w-80" />
-            <div className="orb right-[2%] top-[6rem] h-56 w-56 bg-accent md:h-72 md:w-72" style={{ animationDelay: '-9s' }} />
-          </div>
-
+        <section id="atas" className="relative bg-white pt-20 md:pt-24">
           <h1 className="sr-only">Forkom Informatika</h1>
 
-          <div className="shell">
-            <HeroSlider programs={programs} />
+          <HeroSlider programs={programs} />
 
-            <div className="mt-10 md:mt-14">
+          <div className="shell mt-10 md:mt-14">
+            <div className="pb-10 md:pb-14">
               <Stats items={stats} />
             </div>
           </div>
@@ -71,7 +65,7 @@ export default async function Home() {
             <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
               <h2 className="max-w-xl text-title font-bold">Enam divisi, satu arah gerak</h2>
               <p className="max-w-xs text-sm leading-relaxed text-ink-muted">
-                Arahkan kursor ke kartu untuk melihat ketua divisi dan fokus kerjanya.
+                Tiap divisi punya ketua dan fokus kerja sendiri.
               </p>
             </div>
             <BentoGrid divisions={divisions} />
@@ -99,7 +93,7 @@ export default async function Home() {
         {/* 6 · ASPIRASI */}
         <section id="aspirasi" className="bg-white pb-20 md:pb-28">
           <div className="shell">
-            <div className="grid gap-10 rounded-2xl border border-line p-6 md:grid-cols-12 md:gap-14 md:p-12">
+            <div className="grid gap-10 border-t border-line pt-10 md:grid-cols-12 md:gap-14">
               <div className="md:col-span-5">
                 <h2 className="text-title font-bold">Kotak aspirasi</h2>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-ink-muted">
@@ -134,11 +128,11 @@ export default async function Home() {
               </a>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-3 md:gap-6">
+            <div className="grid gap-8 md:grid-cols-3 md:gap-10">
               {posts.map((p) => (
                 <article
                   key={p.slug}
-                  className="group flex flex-col rounded-2xl border border-line bg-white p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-[0_18px_40px_-28px_rgba(14,98,196,0.55)]"
+                  className="group flex flex-col border-t border-line pt-6"
                 >
                   <div className="flex items-center justify-between gap-3 text-xs">
                     <span className="rounded-full bg-primary-soft px-2.5 py-1 font-semibold text-primary-dark">{p.category}</span>
@@ -165,7 +159,7 @@ export default async function Home() {
         <section id="gabung" className="relative isolate overflow-hidden bg-white pb-24 md:pb-32">
           <div aria-hidden className="pattern-diamond pointer-events-none absolute inset-0 -z-10" />
           <div className="shell">
-            <div className="grid gap-10 rounded-2xl bg-primary-soft p-6 md:grid-cols-12 md:gap-14 md:p-12">
+            <div className="grid gap-10 md:grid-cols-12 md:gap-14">
               <div className="md:col-span-5">
                 <h2 className="text-title font-bold">Siap mulai bersama?</h2>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-ink-muted">
