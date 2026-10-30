@@ -66,7 +66,7 @@ export default async function Home() {
         </section>
 
         {/* 3 · DIVISI */}
-        <section id="divisi" className="bg-white py-20 md:py-28">
+        <section id="divisi" className="bg-[#F7FAFE] py-20 md:py-28">
           <div className="shell">
             <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
               <h2 className="max-w-xl text-title font-bold">Enam divisi, satu arah gerak</h2>
@@ -82,7 +82,7 @@ export default async function Home() {
         <Structure />
 
         {/* 5 · AGENDA */}
-        <section id="agenda" className="bg-white pb-20 md:pb-28">
+        <section id="agenda" className="bg-[#FBFAFF] pb-20 md:pb-28">
           <div className="shell">
             <div className="mb-8 flex flex-col gap-4 border-t border-line pt-10 md:mb-12 md:flex-row md:items-end md:justify-between">
               <h2 className="text-title font-bold">Agenda terdekat</h2>
@@ -119,7 +119,7 @@ export default async function Home() {
         </section>
 
         {/* 7 · ARTIKEL */}
-        <section id="artikel" className="bg-white pb-20 md:pb-28">
+        <section id="artikel" className="bg-[#F7FAFE] pb-20 md:pb-28">
           <div className="shell">
             <div className="mb-8 flex flex-col gap-4 border-t border-line pt-10 md:mb-12 md:flex-row md:items-end md:justify-between">
               <div>
@@ -162,7 +162,8 @@ export default async function Home() {
         </section>
 
         {/* 8 · PENDAFTARAN */}
-        <section id="gabung" className="bg-white pb-24 md:pb-32">
+        <section id="gabung" className="relative isolate overflow-hidden bg-white pb-24 md:pb-32">
+          <div aria-hidden className="pattern-diamond pointer-events-none absolute inset-0 -z-10" />
           <div className="shell">
             <div className="grid gap-10 rounded-2xl bg-primary-soft p-6 md:grid-cols-12 md:gap-14 md:p-12">
               <div className="md:col-span-5">
