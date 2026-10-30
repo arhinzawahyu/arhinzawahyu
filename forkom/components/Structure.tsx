@@ -4,140 +4,169 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-type Anim = 'pin' | 'parallax' | 'split' | 'float' | 'tri' | 'hscroll' | 'bento' | 'node' | 'cascade';
-
 type Block = {
+  slug: string;
   role: string;
-  /** Large statement under the role; also the pinned reveal text. */
-  caption: string;
+  tier: 'bph' | 'divisi';
   count: number;
-  anim: Anim;
+  /** Narrative quotes for the pinned left column. */
+  quotes: string[];
 };
 
 const bph: Block[] = [
-  { role: 'Ketua', caption: 'Mengarahkan Arah, Menjaga Visi.', count: 1, anim: 'pin' },
-  { role: 'Wakil', caption: 'Sinergi Lintas Pilar, Penggerak Eksekusi.', count: 1, anim: 'parallax' },
-  { role: 'Sekretaris', caption: 'Presisi Administrasi, Fondasi Tata Kelola.', count: 2, anim: 'split' },
-  { role: 'Bendahara', caption: 'Transparansi & Akuntabilitas Sumber Daya.', count: 2, anim: 'float' },
+  { slug: 'ketua', role: 'Ketua', tier: 'bph', count: 1, quotes: ['Mengarahkan Arah,', 'Menjaga Visi.'] },
+  { slug: 'wakil', role: 'Wakil', tier: 'bph', count: 1, quotes: ['Sinergi Lintas Pilar,', 'Penggerak Eksekusi.'] },
+  { slug: 'sekretaris', role: 'Sekretaris', tier: 'bph', count: 2, quotes: ['Presisi Administrasi,', 'Fondasi Tata Kelola.'] },
+  { slug: 'bendahara', role: 'Bendahara', tier: 'bph', count: 2, quotes: ['Transparansi &', 'Akuntabilitas Sumber Daya.'] },
 ];
 
-const divisions: Block[] = [
-  { role: 'Keagamaan', caption: 'Pondasi Nilai, Penyeimbang Karakter.', count: 3, anim: 'tri' },
-  { role: 'Humed / Humas Media', caption: 'Suara Organisasi, Jembatan Informasi.', count: 5, anim: 'hscroll' },
-  { role: 'Kesmas / Kesejahteraan Masyarakat', caption: 'Empati Nyata, Pendorong Kesejahteraan.', count: 4, anim: 'bento' },
-  { role: 'RDK / Riset dan Keilmuan', caption: 'Pusat Inovasi & Akselerasi Akademik.', count: 4, anim: 'node' },
-  { role: 'PPSDM / Pusat Pengembangan Sumber Daya Mahasiswa', caption: 'Kawah Candradimuka Potensi & Kepemimpinan.', count: 4, anim: 'cascade' },
+const divisi: Block[] = [
+  { slug: 'keagamaan', role: 'Keagamaan', tier: 'divisi', count: 3, quotes: ['Pondasi Nilai,', 'Penyeimbang Karakter.'] },
+  { slug: 'humed', role: 'Humed / Humas Media', tier: 'divisi', count: 5, quotes: ['Suara Organisasi,', 'Jembatan Informasi.'] },
+  {
+    slug: 'kesmas',
+    role: 'Kesmas / Kesejahteraan Masyarakat',
+    tier: 'divisi',
+    count: 4,
+    quotes: ['Empati Nyata,', 'Pendorong Kesejahteraan.'],
+  },
+  { slug: 'rdk', role: 'RDK / Riset dan Keilmuan', tier: 'divisi', count: 4, quotes: ['Pusat Inovasi &', 'Akselerasi Akademik.'] },
+  {
+    slug: 'ppsdm',
+    role: 'PPSDM / Pengembangan Sumber Daya Mahasiswa',
+    tier: 'divisi',
+    count: 4,
+    quotes: ['Kawah Candradimuka', 'Potensi & Kepemimpinan.'],
+  },
 ];
 
-const layout: Record<Anim, string> = {
-  pin: 'mx-auto w-full max-w-sm',
-  parallax: 'mx-auto w-full max-w-sm',
-  split: 'grid gap-4 sm:grid-cols-2 md:gap-6 md:max-w-2xl',
-  float: 'grid gap-4 sm:grid-cols-2 md:gap-6 md:max-w-2xl',
-  tri: 'grid gap-4 sm:grid-cols-3 md:gap-6',
-  hscroll: 'flex gap-4 md:gap-6',
-  bento: 'grid gap-4 sm:grid-cols-2 md:gap-6',
-  node: 'grid gap-4 sm:grid-cols-2 md:gap-6',
-  cascade: 'grid gap-4 sm:grid-cols-2 md:gap-6',
-};
+const pad = (n: number) => String(n).padStart(2, '0');
 
-const cardWidth: Record<Anim, string> = {
-  pin: '',
-  parallax: '',
-  split: '',
-  float: '',
-  tri: '',
-  hscroll: 'w-[78%] shrink-0 snap-start sm:w-[46%] md:w-[280px]',
-  bento: '',
-  node: '',
-  cascade: '',
-};
-
-function PersonCard({ role, index, total, className }: { role: string; index: number; total: number; className?: string }) {
-  const short = role.split(' / ')[0];
-  const name = total > 1 ? `Anonim ${short} ${index + 1}` : `Anonim ${short}`;
-
+/** Placeholder cut-out silhouette; swap for `next/image` once real portraits exist. */
+function Portrait() {
   return (
-    <article
-      data-item
-      className={`group rounded-2xl border border-line bg-white transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-[0_18px_40px_-30px_rgba(14,98,196,0.5)] ${className ?? ''}`}
-    >
-      <div className="flex h-full items-center gap-4 p-5 transition-transform duration-300 ease-out group-hover:scale-[1.02]">
-        <span
-          className={`grid h-12 w-12 place-items-center rounded-full text-sm font-bold ${
-            index % 2 === 0 ? 'bg-primary-soft text-primary-dark' : 'bg-accent-soft text-accent'
-          }`}
-        >
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <p className="text-base font-bold tracking-tight text-ink">{name}</p>
+    <svg viewBox="0 0 320 420" aria-hidden className="h-full w-full text-ink/[0.07]">
+      <path
+        fill="currentColor"
+        d="M160 38a64 64 0 1 1 0 128 64 64 0 0 1 0-128Zm0 118c66 0 121 53 131 118 2 15 3 29 3 43v103H26V317c0-14 1-28 3-43 10-65 65-118 131-118Z"
+      />
+    </svg>
+  );
+}
+
+function Connector() {
+  return (
+    <div
+      aria-hidden
+      data-path
+      className="pointer-events-none absolute inset-y-5 left-4 w-px origin-top bg-gradient-to-b from-primary to-accent"
+    />
+  );
+}
+
+function Left({ block }: { block: Block }) {
+  return (
+    <div data-left className="md:w-[38%] md:shrink-0">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+        {block.tier === 'bph' ? 'Badan Pengurus Harian' : 'Divisi'}
+      </p>
+      <h3 className="mt-4 text-balance text-[clamp(1.9rem,3.6vw,3rem)] font-bold leading-[1.05] tracking-tight text-ink">
+        {block.role}
+      </h3>
+      <p data-line className="mt-4 flex items-baseline gap-2 text-sm font-semibold text-primary">
+        <span className="text-2xl font-bold tracking-tight">{pad(block.count)}</span> orang
+      </p>
+      <div className="mt-10 space-y-1">
+        {block.quotes.map((quote) => (
+          <p
+            key={quote}
+            data-line
+            className="text-[clamp(1.4rem,2.6vw,2.15rem)] font-bold leading-[1.15] tracking-tight text-ink"
+          >
+            {quote}
+          </p>
+        ))}
       </div>
-    </article>
+    </div>
   );
 }
 
 function BlockView({ block }: { block: Block }) {
-  const people = Array.from({ length: block.count }, (_, i) => i);
-  const isStage = block.anim === 'pin' || block.anim === 'parallax';
-  const isTrack = block.anim === 'hscroll';
-  const isNode = block.anim === 'node';
+  const short = block.role.split(' / ')[0] ?? block.role;
+  const members = Array.from({ length: block.count }, (_, i) => i);
+  const isBph = block.tier === 'bph';
+  const width = block.count >= 5 ? 'w-16' : block.count >= 4 ? 'w-20' : 'w-20 sm:w-28';
 
   return (
-    <div
-      data-anim={block.anim}
-      className={
-        block.anim === 'pin'
-          ? 'relative flex min-h-[100svh] flex-col justify-center py-16'
-          : block.anim === 'hscroll'
-            ? 'relative flex flex-col justify-center py-16 md:min-h-[100svh] md:py-24'
-            : isStage
-              ? 'relative flex flex-col justify-center py-16 md:py-24'
-              : 'relative py-16 md:py-24'
-      }
+    <article
+      data-block
+      className="shell relative py-16 md:flex md:h-[100svh] md:items-center md:gap-14 md:overflow-hidden md:py-0 md:pt-20"
     >
-      <div className="shell">
-        <div className={`mb-8 flex flex-col gap-3 md:mb-12 ${isStage ? 'items-center text-center' : ''}`}>
-          <h4 className="text-sm font-semibold text-ink-muted">{block.role}</h4>
-          {block.anim === 'pin' ? (
-            <p className="max-w-3xl text-balance text-[clamp(1.75rem,4.2vw,3rem)] font-bold leading-[1.1] tracking-tight text-ink">
-              {block.caption.split(' ').map((word, i) => (
-                <span key={`${word}-${i}`} className="reveal-word mr-[0.25em]">
-                  {word}
-                </span>
-              ))}
-            </p>
-          ) : (
-            <p className={`text-xl font-bold tracking-tight text-ink md:text-2xl ${isStage ? 'max-w-xl' : ''}`}>
-              {block.caption}
-            </p>
-          )}
-        </div>
+      <Left block={block} />
 
-        <div data-track-mask={isTrack ? '' : undefined} className={isTrack ? 'md:overflow-hidden' : ''}>
-          <div
-            data-track={isTrack ? '' : undefined}
-            className={`${layout[block.anim]} ${isNode ? 'relative isolate' : ''} ${isTrack ? 'snap-x snap-mandatory overflow-x-auto pb-3 md:snap-none md:overflow-visible md:pb-0' : ''}`}
-          >
-            {isNode && (
-              <span
-                aria-hidden
-                data-line
-                className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 hidden h-px origin-left bg-gradient-to-r from-primary/45 via-primary/15 to-accent/45 md:block"
-              />
-            )}
-            {people.map((i) => (
-              <PersonCard
-                key={i}
-                role={block.role}
-                index={i}
-                total={block.count}
-                className={`${cardWidth[block.anim]} ${block.anim === 'tri' && i === 1 ? 'md:-mt-8' : ''}`}
-              />
+      <div data-right className={`mt-10 md:mt-0 md:flex-1 ${isBph ? '' : 'relative'}`}>
+        {!isBph && block.count > 1 && <Connector />}
+
+        {isBph ? (
+          <div className={`flex items-end gap-6 ${block.count > 1 ? '' : 'justify-center'}`}>
+            {members.map((i) => (
+              <div key={i} data-item className="relative flex min-w-0 flex-1 flex-col justify-end">
+                <span
+                  aria-hidden
+                  data-ghost
+                  className="pointer-events-none absolute inset-x-0 top-0 text-center text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.82] tracking-tighter text-ink/[0.06]"
+                >
+                  {pad(i + 1)}
+                  {block.count === 1 && <span className="block">{short.toUpperCase()}</span>}
+                </span>
+                <div
+                  data-portrait
+                  className="relative mx-auto mt-[clamp(2.5rem,7vw,5rem)] h-[42vh] w-full min-h-[240px] max-w-[340px]"
+                >
+                  <Portrait />
+                </div>
+                <div data-line className="mx-auto w-full max-w-[340px] pt-4 text-center">
+                  <p className="text-lg font-bold tracking-tight text-ink">
+                    {block.count > 1 ? `Anonim ${short} ${i + 1}` : `Anonim ${short}`}
+                  </p>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+                    {short} · {pad(i + 1)}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
+        ) : (
+          <div className="relative">
+            {members.map((i) => (
+              <article key={i} data-item className="relative py-5">
+                <span
+                  aria-hidden
+                  className={`absolute left-3 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full ${
+                    i % 2 === 0 ? 'bg-primary' : 'bg-accent'
+                  }`}
+                />
+                <div className="flex items-center gap-5 pl-10">
+                  <div data-portrait className={`${width} shrink-0`}>
+                    <div className="aspect-[3/4] w-full">
+                      <Portrait />
+                    </div>
+                  </div>
+                  <div data-line className="min-w-0">
+                    <p className="truncate text-[clamp(1.2rem,2.4vw,1.9rem)] font-bold tracking-tight text-ink">
+                      Anonim {short} {i + 1}
+                    </p>
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+                      Anggota {pad(i + 1)}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -151,130 +180,78 @@ export default function Structure() {
 
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
+    const blocks = gsap.utils.toArray<HTMLElement>('[data-block]', el);
 
-    const ctx = gsap.context(() => {
-      const block = (anim: Anim) => el.querySelector<HTMLElement>(`[data-anim="${anim}"]`);
-      const items = (anim: Anim) => gsap.utils.toArray<HTMLElement>(`[data-anim="${anim}"] [data-item]`);
+    mm.add('(min-width: 768px)', () => {
+      blocks.forEach((blockEl) => {
+        const right = blockEl.querySelector<HTMLElement>('[data-right]');
+        const lines = blockEl.querySelectorAll('[data-line]');
+        const portraits = blockEl.querySelectorAll('[data-portrait]');
+        const paths = blockEl.querySelectorAll('[data-path]');
+        const ghosts = blockEl.querySelectorAll('[data-ghost]');
 
-      const reveal = (anim: Anim, from: gsap.TweenVars) => {
-        const trigger = block(anim);
-        if (!trigger) return;
-        gsap.fromTo(items(anim), from, {
-          x: 0,
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger, start: 'top 80%', once: true },
-        });
-      };
+        const dist = () => Math.max(0, (right?.scrollHeight ?? 0) - window.innerHeight + 160);
+        const travel = () => Math.max(dist(), window.innerHeight * 0.55);
 
-      // Ketua — pinned card, statement lights up word by word.
-      const pin = block('pin');
-      if (pin) {
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: pin,
-              start: 'top top',
-              end: '+=80%',
-              pin: true,
-              scrub: 0.5,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          })
-          .fromTo(
-            pin.querySelectorAll('.reveal-word'),
-            { opacity: 0.2 },
-            { opacity: 1, stagger: 0.07, ease: 'none', duration: 0.6 },
-            0,
-          )
-          .from(items('pin'), { y: 56, opacity: 0, duration: 0.6, ease: 'power2.out' }, 0.2);
-      }
-
-      // Wakil — parallax overlay drift.
-      const parallax = block('parallax');
-      if (parallax) {
-        gsap.fromTo(
-          items('parallax'),
-          { yPercent: 20, scale: 0.94 },
-          {
-            yPercent: -20,
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: parallax, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-          },
-        );
-      }
-
-      reveal('split', { x: (i: number) => (i % 2 ? 90 : -90), opacity: 0 });
-      reveal('float', { y: 80, opacity: 0 });
-      reveal('bento', { y: 48, opacity: 0 });
-      reveal('cascade', { x: -48, opacity: 0 });
-      reveal('node', { y: 48, opacity: 0 });
-      reveal('hscroll', { y: 40, opacity: 0 });
-
-      // Keagamaan — centre card sits higher.
-      const tri = block('tri');
-      if (tri) {
-        gsap.fromTo(
-          items('tri'),
-          { y: 64, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: tri, start: 'top 80%', once: true },
-          },
-        );
-      }
-
-      // RDK — tech-node connector draws itself.
-      const node = block('node');
-      if (node) {
-        gsap.fromTo(
-          node.querySelectorAll('[data-line]'),
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: 'none',
-            scrollTrigger: { trigger: node, start: 'top 70%', end: 'bottom 70%', scrub: 0.5 },
-          },
-        );
-      }
-
-      // Humed — horizontal track pinned on desktop, native snap scroll on mobile.
-      mm.add('(min-width: 768px)', () => {
-        const wrap = block('hscroll');
-        const mask = wrap?.querySelector<HTMLElement>('[data-track-mask]');
-        const track = wrap?.querySelector<HTMLElement>('[data-track]');
-        if (!wrap || !mask || !track) return;
-        const distance = () => track.scrollWidth - mask.clientWidth;
-        if (distance() <= 0) return;
-        gsap.to(track, {
-          x: () => -distance(),
-          ease: 'none',
+        const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: wrap,
+            trigger: blockEl,
             start: 'top top',
-            end: () => `+=${distance()}`,
+            end: () => `+=${travel()}`,
             pin: true,
             scrub: 0.5,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
-      });
-    }, el);
 
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
+        tl.fromTo(lines, { opacity: 0.15, y: 14 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.25, ease: 'none' }, 0);
+        if (right) tl.to(right, { y: () => -dist(), ease: 'none', duration: 1 }, 0);
+        if (ghosts.length) tl.to(ghosts, { yPercent: -16, ease: 'none', duration: 1 }, 0);
+        if (paths.length)
+          tl.fromTo(paths, { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 1 }, 0);
+
+        portraits.forEach((portrait, i) => {
+          tl.fromTo(
+            portrait,
+            { clipPath: 'inset(100% 0% 0% 0%)' },
+            { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.32, ease: 'power2.out' },
+            i * (0.55 / Math.max(portraits.length, 1)),
+          );
+        });
+      });
+    });
+
+    // Mobile: stacked flow, one-shot reveals as each piece enters.
+    mm.add('(max-width: 767px)', () => {
+      blocks.forEach((blockEl) => {
+        gsap.fromTo(
+          blockEl.querySelectorAll('[data-portrait]'),
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.9,
+            ease: 'power3.out',
+            stagger: 0.08,
+            scrollTrigger: { trigger: blockEl, start: 'top 82%', once: true },
+          },
+        );
+        gsap.fromTo(
+          blockEl.querySelectorAll('[data-line]'),
+          { opacity: 0.15, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            stagger: 0.06,
+            scrollTrigger: { trigger: blockEl, start: 'top 78%', once: true },
+          },
+        );
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -287,21 +264,12 @@ export default function Structure() {
           </p>
         </div>
 
-        <div className="mt-10 md:mt-14">
-          <div className="shell">
-            <h3 className="border-t border-line pt-8 text-2xl font-bold tracking-tight text-ink">
-              Badan pengurus harian
-            </h3>
-          </div>
+        <div className="mt-12 md:mt-20">
           {bph.map((block) => (
-            <BlockView key={block.anim} block={block} />
+            <BlockView key={block.slug} block={block} />
           ))}
-
-          <div className="shell">
-            <h3 className="border-t border-line pt-8 text-2xl font-bold tracking-tight text-ink">Divisi</h3>
-          </div>
-          {divisions.map((block) => (
-            <BlockView key={block.anim} block={block} />
+          {divisi.map((block) => (
+            <BlockView key={block.slug} block={block} />
           ))}
         </div>
       </div>

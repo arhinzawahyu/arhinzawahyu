@@ -5,15 +5,18 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 type Props = {
+  /** Kicker naming the statement, e.g. "Visi". */
+  label: string;
   lines: string[];
   /** Scroll length of the pin, in multiples of the viewport. */
   distance?: number;
 };
 
 /** Pinned section where each word lights up as the page scrolls. */
-export default function RevealText({ lines, distance = 1.2 }: Props) {
+export default function RevealText({ label, lines, distance = 1.2 }: Props) {
   const root = useRef<HTMLDivElement>(null);
-  const words = lines.join(' ').split(' ');
+  const lines2 = lines.map((line) => line.split(' '));
+  const long = lines.join(' ').split(' ').length > 16;
 
   useEffect(() => {
     const el = root.current;
@@ -52,10 +55,19 @@ export default function RevealText({ lines, distance = 1.2 }: Props) {
   return (
     <div ref={root} className="flex min-h-[100svh] items-center bg-white">
       <div className="shell">
-        <h2 className="max-w-4xl text-balance text-title font-bold text-ink md:text-[clamp(2.25rem,4vw,3.75rem)]">
-          {words.map((word, i) => (
-            <span key={`${word}-${i}`} className="reveal-word mr-[0.25em]">
-              {word}
+        <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-primary">{label}</p>
+        <h2
+          className={`max-w-4xl text-balance font-bold text-ink ${
+            long ? 'text-[clamp(1.75rem,2.8vw,2.75rem)]' : 'text-title md:text-[clamp(2.25rem,4vw,3.75rem)]'
+          }`}
+        >
+          {lines2.map((words, li) => (
+            <span key={li} className={li ? 'mt-4 block md:mt-6' : 'block'}>
+              {words.map((word, i) => (
+                <span key={`${word}-${i}`} className="reveal-word mr-[0.25em]">
+                  {word}
+                </span>
+              ))}
             </span>
           ))}
         </h2>

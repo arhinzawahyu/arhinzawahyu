@@ -61,8 +61,8 @@ export default async function Home() {
 
         {/* 2 · VISI & MISI */}
         <section id="visi" className="bg-white">
-          <RevealText lines={visionLines} />
-          <RevealText lines={missionLines} distance={1.4} />
+          <RevealText label="Visi" lines={visionLines} />
+          <RevealText label="Misi" lines={missionLines} distance={1.4} />
         </section>
 
         {/* 3 · DIVISI */}

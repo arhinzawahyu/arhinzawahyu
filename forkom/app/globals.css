@@ -135,15 +135,3 @@
   }
 }
 
-/* Scroll-bound structure animations are transform-only; without motion they must not reserve a viewport. */
-@media (prefers-reduced-motion: reduce) {
-  /* Repeated attribute outranks Tailwind's layered md:min-h-* utility. */
-  [data-anim='pin'][data-anim],
-  [data-anim='parallax'][data-anim],
-  [data-anim='hscroll'][data-anim] {
-    min-height: auto;
-  }
-  [data-track-mask] {
-    overflow-x: auto;
-  }
-}
