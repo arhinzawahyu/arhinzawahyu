@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+data
+.env*.local
+.DS_Store
+next-env.d.ts
+.impeccable/review
+.impeccable/mocks
+.impeccable/build
+.impeccable/*.log
+tsconfig.tsbuildinfo
+.build*.txt
+product - Copy.md
