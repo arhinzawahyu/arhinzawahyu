@@ -20,7 +20,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Makalahin — makalah standar nasional tanpa pusing format",
+  title: "Makalahin, makalah standar nasional tanpa pusing format",
   description:
     "Generator makalah PUEBI/EYD: cover, margin 4-4-3-3, Times New Roman 12 pt spasi 1,5, sitasi APA 7, ekspor PDF siap cetak.",
 };

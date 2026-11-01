@@ -297,7 +297,7 @@ export function Builder({ initial }: { initial: Doc }) {
           {step === 2 && <P2 logoPath={meta.logo_path} uploading={uploading} onFile={(f) => void uploadLogo(f)} onClear={() => void applyDefault("logo")} onNext={() => goStep(3)} onPrev={() => goStep(1)} />}
           {step === 3 && (
             <section aria-labelledby="s3" className="anim-rise rounded-2xl border border-[color:var(--color-line)] bg-white p-5 sm:p-6">
-              <h2 id="s3" className="text-[1.15rem] font-extrabold tracking-[-0.02em]">Pertanyaan 3/7 — Judul makalah kamu apa?</h2>
+              <h2 id="s3" className="text-[1.15rem] font-extrabold tracking-[-0.02em]">Pertanyaan 3/7: Judul makalah kamu apa?</h2>
               <p className="mt-1 text-[0.88rem] text-ink-soft">Judul dipakai persis seperti diketik. Skrip menulisnya kapital di sampul.</p>
               <label className="label mt-5 mb-1.5 block" htmlFor="f-title">Judul makalah</label>
               <input id="f-title" className="field" value={meta.title} onChange={(e) => editMeta("title", e.target.value)} placeholder="[Judul Makalah]" />
@@ -309,7 +309,7 @@ export function Builder({ initial }: { initial: Doc }) {
           )}
           {step === 4 && (
             <section aria-labelledby="s4" className="anim-rise rounded-2xl border border-[color:var(--color-line)] bg-white p-5 sm:p-6">
-              <h2 id="s4" className="text-[1.15rem] font-extrabold tracking-[-0.02em]">Pertanyaan 4/7 — Nama anggota & NIM</h2>
+              <h2 id="s4" className="text-[1.15rem] font-extrabold tracking-[-0.02em]">Pertanyaan 4/7: Nama anggota & NIM</h2>
               <p className="mt-1 text-[0.88rem] text-ink-soft">Satu orang per baris, format: Nama – NIM. Maksimal 12 anggota. Satu anggota = makalah perorangan. Kosong? Ketik “default” atau lanjutkan.</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
@@ -336,8 +336,8 @@ export function Builder({ initial }: { initial: Doc }) {
           )}
           {step === 5 && (
             <section aria-labelledby="s5" className="anim-rise rounded-2xl border border-[color:var(--color-line)] bg-white p-5 sm:p-6">
-              <h2 id="s5" className="text-[1.15rem] font-extrabold tracking-[-0.02em]">Pertanyaan 5/7 — Kamu dari universitas mana?</h2>
-              <p className="mt-1 text-[0.88rem] text-ink-soft">Yang tidak tahu boleh dikosongkan — skrip pasang placeholder […]. Jangan menebak.</p>
+              <h2 id="s5" className="text-[1.15rem] font-extrabold tracking-[-0.02em]">Pertanyaan 5/7: Kamu dari universitas mana?</h2>
+              <p className="mt-1 text-[0.88rem] text-ink-soft">Yang tidak tahu boleh dikosongkan, skrip pasang placeholder […]. Jangan menebak.</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label className="label mb-1.5 block" htmlFor="f-campus">Universitas</label>
@@ -400,7 +400,7 @@ export function Builder({ initial }: { initial: Doc }) {
                       <div key={i}>
                         <div className="flex items-baseline justify-between">
                           <label className="label" htmlFor={`f-bab${i + 2}`}>
-                            Isi BAB {["", "", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][i + 2] ?? `${i + 2}`} — {(typeof b === "object" && b.judul) || "PEMBAHASAN"}
+                            Isi BAB {["", "", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][i + 2] ?? `${i + 2}`} {(typeof b === "object" && b.judul) || "PEMBAHASAN"}
                           </label>
                           <span className="meta">{countWords(sections[`bab${i + 2}`] ?? "")} kata</span>
                         </div>
@@ -489,7 +489,7 @@ function Shell({ n, of, title, hint, children, onPrev, onNext, nextLabel = "Lanj
 }) {
   return (
     <section aria-labelledby={`s${n}`} className="anim-rise rounded-2xl border border-[color:var(--color-line)] bg-white p-5 sm:p-6">
-      <p className="meta">Pertanyaan {n}/7 — {of}</p>
+      <p className="meta">Pertanyaan {n}/7: {of}</p>
       <h2 id={`s${n}`} className="mt-1 text-[1.15rem] font-extrabold tracking-[-0.02em]">{title}</h2>
       <p className="mt-1 text-[0.88rem] text-ink-soft">{hint}</p>
       <div className="mt-5">{children}</div>
@@ -511,7 +511,7 @@ function P1({ margin, custom, setCustom, onPick, onDefault, onNext }: {
 }) {
   const ok = margin && validMargin(margin);
   return (
-    <Shell n={1} of="Margin" title="Margin halaman — urutan Kiri–Atas–Kanan–Bawah (cm)" hint="Pilih A/B atau ketik 4 angka, mis. 3-3-3-3. Bawaan 4-4-3-3. Ketik “default” untuk bawaan." onNext={onNext} nextDisabled={!ok}>
+    <Shell n={1} of="Margin" title="Margin halaman: urutan Kiri–Atas–Kanan–Bawah (cm)" hint="Pilih A/B atau ketik 4 angka, mis. 3-3-3-3. Bawaan 4-4-3-3. Ketik “default” untuk bawaan." onNext={onNext} nextDisabled={!ok}>
       <div className="grid gap-2">
         {MARGINS.map((m) => (
           <button
@@ -626,13 +626,13 @@ function P6({ makalahId, rawChapters, onNext, onPrev }: {
   const totalSub = list.reduce((a, b) => a + (Array.isArray(b.subbab) ? b.subbab.length : 0), 0);
 
   return (
-    <Shell n={6} of="Bab" title="Berapa judul bab & sub judul?" hint="BAB I Pendahuluan dan BAB Penutup otomatis — jangan dihitung. Bawaan: 1 bab PEMBAHASAN + 5 subbab. Ketik “default” untuk bawaan." onNext={onNext} onPrev={onPrev} nextDisabled={busy}>
+    <Shell n={6} of="Bab" title="Berapa judul bab & sub judul?" hint="BAB I Pendahuluan dan BAB Penutup otomatis, jangan dihitung. Bawaan: 1 bab PEMBAHASAN + 5 subbab. Ketik “default” untuk bawaan." onNext={onNext} onPrev={onPrev} nextDisabled={busy}>
       <div className="grid gap-2">
         <button type="button" onClick={() => void saveChapters([{ judul: "PEMBAHASAN", subbab: ["", "", "", "", ""] }])} className="flex items-center justify-between rounded-xl border border-[color:var(--color-line)] px-4 py-3 text-left hover:bg-ice/60">
-          <span className="font-bold">A. Default — 1 judul bab, 5 sub judul</span>
+          <span className="font-bold">A. Default, 1 judul bab, 5 sub judul</span>
         </button>
         <div className="rounded-xl border border-[color:var(--color-line)] px-4 py-3">
-          <label className="label mb-1.5 block" htmlFor="f-bab-c">B. Custom — mis. “2 judul bab, masing-masing 4 sub judul”</label>
+          <label className="label mb-1.5 block" htmlFor="f-bab-c">B. Custom, mis. “2 judul bab, masing-masing 4 sub judul”</label>
           <div className="flex gap-2">
             <input id="f-bab-c" className="field" value={text} onChange={(e) => setText(e.target.value)} placeholder="2 judul bab, masing-masing 4 sub judul" />
             <button type="button" className="btn btn-sm shrink-0" onClick={apply} disabled={busy || !text.trim()}>Tafsirkan</button>
@@ -640,7 +640,7 @@ function P6({ makalahId, rawChapters, onNext, onPrev }: {
           {err && <p className="meta mt-1 text-ink">{err}</p>}
         </div>
       </div>
-      <div className="meta mt-3">{list.length ? `${list.length} bab pembahasan · ${totalSub} subbab` : "Belum ada struktur — bawaan dipakai saat ekspor."}</div>
+      <div className="meta mt-3">{list.length ? `${list.length} bab pembahasan · ${totalSub} subbab` : "Belum ada struktur, bawaan dipakai saat ekspor."}</div>
       {list.length > 0 && (
         <ul className="mt-2 space-y-1.5">
           {list.map((b, i) => (

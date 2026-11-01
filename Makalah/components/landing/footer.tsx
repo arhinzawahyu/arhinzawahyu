@@ -32,10 +32,6 @@ export function Footer() {
             Generator makalah berstandar nasional: PUEBI/EYD V, margin 4-4-3-3, sitasi APA 7, ekspor
             PDF siap cetak.
           </p>
-          <p className="chip mt-5 font-mono uppercase tracking-[0.06em] text-ink">
-            <span className="size-1.5 rounded-full bg-[var(--color-brand)]" aria-hidden />
-            semua sistem normal
-          </p>
         </div>
 
         <nav aria-label="Tautan produk" className="lg:col-span-3">

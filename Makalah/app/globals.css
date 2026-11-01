@@ -61,21 +61,32 @@
   border-color: #dbe3f3;
 }
 
-/* Grainient-style mesh band: soft blue/sky blobs over the pale surface, plus
-   fractal-noise grain. Pure gradient + inline SVG, no image files, no deps. */
-.lp .hero-band {
-  background:
-    radial-gradient(58% 62% at 8% -6%, rgba(0, 98, 255, 0.17), transparent 68%),
-    radial-gradient(42% 46% at 46% 4%, rgba(146, 219, 224, 0.32), transparent 70%),
-    radial-gradient(46% 52% at 92% 12%, rgba(0, 98, 255, 0.13), transparent 72%),
-    radial-gradient(70% 60% at 74% 108%, rgba(5, 30, 87, 0.09), transparent 70%),
-    var(--color-surface);
+/* Landing buttons are flat: the 3D press belongs to the app's own world. */
+.lp .btn {
+  border-radius: 10px;
+  padding: 0.9rem 1.3rem;
+  font-weight: 600;
+  box-shadow: none;
+  transition:
+    background-color 0.16s linear,
+    border-color 0.16s linear,
+    color 0.16s linear;
 }
-
-.lp .lp-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.16;
-  mix-blend-mode: multiply;
+.lp .btn:hover,
+.lp .btn:active {
+  transform: none;
+  box-shadow: none;
+}
+.lp .btn-ghost {
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+}
+.lp .btn-ghost:hover {
+  border-color: var(--color-ink);
+}
+.lp .btn-sm {
+  padding: 0.6rem 0.95rem;
 }
 
 * {
@@ -196,13 +207,13 @@ select {
     align-items: center;
     gap: 0.4rem;
     border-radius: 9999px;
-    border: 1px solid #dbe3f3;
-    background: #f7f9fc;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
     padding: 0.42rem 0.85rem;
     font-size: 0.78rem;
     font-weight: 500;
     line-height: 1;
-    color: #3d4a63;
+    color: var(--color-ink-soft);
   }
   .btn-ghost {
     --face: #fff;

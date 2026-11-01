@@ -39,7 +39,7 @@ export function Nav({ signedIn }: { signedIn: boolean }) {
               <a
                 key={l.href}
                 href={l.href}
-                className="rounded-lg px-3 py-2 text-[0.92rem] font-medium text-ink-soft transition-colors hover:bg-[var(--color-surface)] hover:text-ink"
+                className="rounded-lg px-3 py-2 text-[0.92rem] font-medium text-ink-soft transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--color-brand)]"
               >
                 {l.label}
               </a>

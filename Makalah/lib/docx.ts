@@ -203,7 +203,7 @@ export async function renderDocx(d: DocxInput): Promise<Buffer> {
     sections.push(H2("1.1 Latar Belakang"));
     const isi = d.sections.find((s) => s.section_key === "bab1")?.content_markdown?.trim();
     if (isi) sections.push(...mdBlocks(isi));
-    else sections.push(bodyP("[Latar belakang — ganti placeholder ini.]"));
+    else sections.push(bodyP("[Latar belakang, ganti placeholder ini.]"));
     sections.push(H2("1.2 Rumusan Masalah"));
     sections.push(bodyP("Berdasarkan latar belakang di atas, rumusan masalah dalam makalah ini adalah sebagai berikut:"));
     sections.push(...[{ t: "[Rumusan masalah pertama?]" }, { t: "[Rumusan masalah kedua?]" }, { t: "[Rumusan masalah ketiga?]" }].map((x, i) => P([R(`${i + 1}. ${x.t}`)], { indent: { left: 720, hanging: 360 }, spacing: { line: 360, lineRule: LineRuleType.AUTO } })));
@@ -219,7 +219,7 @@ export async function renderDocx(d: DocxInput): Promise<Buffer> {
     subs.forEach((s, si) => {
       sections.push(H2(`${no}.${si + 1} ${stripNum(s.judul) || "[Judul Subbab]"}`));
       sections.push(bodyP("[Tuliskan isi pembahasan di sini. Setiap pendapat/data dari sumber lain wajib disertai kutipan, misalnya (Nama Penulis, Tahun).]"));
-      for (const [ti, t2] of s.sub.entries()) sections.push(H3(`${no}.${si + 1}.${ti + 1} ${stripNum(t2) || "[Judul Sub-Subbab]"}`), bodyP("[Isi sub-subbab — ganti placeholder ini.]"));
+      for (const [ti, t2] of s.sub.entries()) sections.push(H3(`${no}.${si + 1}.${ti + 1} ${stripNum(t2) || "[Judul Sub-Subbab]"}`), bodyP("[Isi sub-subbab, ganti placeholder ini.]"));
     });
   });
   const npen = babs.length + 2;
@@ -227,8 +227,8 @@ export async function renderDocx(d: DocxInput): Promise<Buffer> {
   const b3 = d.sections.find((s) => s.section_key === "bab3")?.content_markdown?.trim();
   if (b3) sections.push(...mdBlocks(b3));
   else {
-    sections.push(H2(`${npen}.1 Kesimpulan`), bodyP("[Kesimpulan — menjawab rumusan masalah, ganti placeholder ini.]"));
-    sections.push(H2(`${npen}.2 Saran`), bodyP("[Saran — ganti placeholder ini.]"));
+    sections.push(H2(`${npen}.1 Kesimpulan`), bodyP("[Kesimpulan, menjawab rumusan masalah, ganti placeholder ini.]"));
+    sections.push(H2(`${npen}.2 Saran`), bodyP("[Saran, ganti placeholder ini.]"));
   }
   sections.push(H1("DAFTAR PUSTAKA", true));
   if (d.citations.length) {
@@ -238,7 +238,7 @@ export async function renderDocx(d: DocxInput): Promise<Buffer> {
       sections.push(P(runs, { spacing: { line: 360, lineRule: LineRuleType.AUTO }, indent: { left: 720, hanging: 720 } }));
     });
   } else {
-    sections.push(bodyP("[Daftar pustaka APA 7 — tambah via Citation Manager.]"));
+    sections.push(bodyP("[Daftar pustaka APA 7, tambah via Citation Manager.]"));
   }
 
   const doc = new Document({

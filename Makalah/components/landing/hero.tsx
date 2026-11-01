@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { Paper } from "../paper";
 import { AuthDialog } from "../auth";
 import { HeroTrail } from "../ui/hero-designali";
+import { puebiCheck } from "@/lib/puebi";
 
 const DEMO = {
   title: "Pengaruh Literasi Digital terhadap Kualitas Penulisan Akademik Mahasiswa",
@@ -42,18 +43,38 @@ Secara teoretis, penelitian ini memperkaya kajian literasi digital dalam ranah p
   },
 ];
 
-const CHIPS = ["PUEBI · EYD V", "APA 7 / IEEE", "A4 4·4·3·3"];
-
-const METRICS: [string, string][] = [
-  ["4·4·3·3", "margin cm"],
-  ["12", "pt Times NR"],
-  ["1,5", "spasi baris"],
-];
+const RAW =
+  "praktek  penulisan  akademik  dimana  mahasiswa  sering  merubah  format  secara  manual ,  aktifitas  menata  margin ,  spasi  dan  sitasi  menjadi  beban  tersendiri  ketika  tenggat  sudah  dekat .  dosen  menilai  kerapian  naskah  sebelum  membaca  isinya ,  sehingga  kesalahan  teknis  kecil  sering  menutup  kualitas  gagasan  yang  sebenarnya  sudah  kuat .";
 
 export function Hero() {
   const desk = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const [auth, setAuth] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [formatted, setFormatted] = useState(false);
+
+  // Illustrative only: the page types a messy draft, then snaps into the
+  // formatted document. Not an input field.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFormatted(true);
+      return;
+    }
+    let i = 0;
+    let reset: ReturnType<typeof setTimeout>;
+    const type = setInterval(() => {
+      i += 1;
+      setTyped(RAW.slice(0, i));
+      if (i >= RAW.length) {
+        clearInterval(type);
+        reset = setTimeout(() => setFormatted(true), 700);
+      }
+    }, 16);
+    return () => {
+      clearInterval(type);
+      clearTimeout(reset);
+    };
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -94,32 +115,20 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="hero-band relative isolate overflow-hidden border-b border-[color:var(--color-line)] pt-24 sm:pt-28">
-      <div aria-hidden className="lp-grain pointer-events-none absolute inset-0" />
+    <section className="relative isolate overflow-hidden bg-white pt-28 sm:pt-32">
       <HeroTrail className="absolute inset-0" />
-      <div className="relative mx-auto w-full max-w-[1240px] px-5 pb-16 pt-8 sm:px-6 sm:pb-20 lg:pt-14">
-        <div className="grid items-center gap-y-12 lg:grid-cols-12 lg:gap-x-14">
+      <div className="relative mx-auto w-full max-w-[1240px] px-6 pb-24 pt-12 sm:px-8 sm:pb-32 lg:pt-20">
+        <div className="grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-16">
           <div className="lg:col-span-5">
-            <ul className="flex flex-wrap gap-2">
-              {CHIPS.map((c) => (
-                <li key={c} className="chip">
-                  {c}
-                </li>
-              ))}
-            </ul>
-
-            <h1 className="mt-6 max-w-[18ch] text-[clamp(2.05rem,3.6vw,2.95rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
-              Buat makalah standar nasional{" "}
-              <span className="bg-gradient-to-r from-[#0062ff] via-[#2e7dff] to-[#051e57] bg-clip-text text-transparent">
-                tanpa pusing format
-              </span>
+            <h1 className="max-w-[17ch] text-[clamp(2.15rem,3.9vw,3.15rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+              Makalah standar nasional, tanpa pusing format.
             </h1>
-            <p className="mt-5 max-w-[46ch] text-[1rem] leading-6 text-ink-soft sm:text-[1.05rem] sm:leading-7">
-              Tempel draf acak Anda. Makalahin menyusun cover, margin 4-4-3-3, Times New Roman 12 pt
-              spasi 1,5, dan daftar pustaka APA 7 — lalu mengeluarkan PDF siap cetak.
+            <p className="mt-6 max-w-[38ch] text-[1rem] leading-7 text-ink-soft">
+              Tempel draf acak. Makalahin menyusun cover, margin, ejaan, dan sitasi, lalu mengeluarkan
+              PDF siap cetak.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => setAuth(true)} className="btn btn-brand">
                 <i aria-hidden className="ri-file-add-line text-[18px]" />
                 Buat makalah pertama
@@ -129,14 +138,6 @@ export function Hero() {
               </a>
             </div>
 
-            <dl className="mt-10 grid grid-cols-3 divide-x divide-[color:var(--color-line)] border-y border-[color:var(--color-line)]">
-              {METRICS.map(([value, label], i) => (
-                <div key={label} className={i === 0 ? "py-4 pr-4" : "py-4 pl-4"}>
-                  <dd className="text-[1.35rem] font-semibold leading-none tabular-nums">{value}</dd>
-                  <dt className="mt-1.5 text-[0.78rem] leading-4 text-ink-muted">{label}</dt>
-                </div>
-              ))}
-            </dl>
           </div>
 
           <div className="lg:col-span-7">
@@ -146,7 +147,15 @@ export function Hero() {
               style={{ perspective: 1100 }}
             >
               <div ref={sheet} className="will-change-transform">
-                <Paper meta={DEMO} page="body" sections={BODY} />
+                <Paper
+                  meta={DEMO}
+                  page="body"
+                  sections={
+                    formatted ? BODY : [{ section_key: "bab1", content_markdown: typed || " " }]
+                  }
+                  ragged={!formatted}
+                  guides
+                />
               </div>
             </div>
           </div>

@@ -49,8 +49,8 @@ function Blocks({ md, ragged }: { md: string; ragged?: boolean }) {
               textIndent: "6.05cqw",
               textAlign: ragged ? "left" : "justify",
               fontFamily: ragged ? "var(--font-mono)" : undefined,
-              fontSize: ragged ? "1.77cqw" : undefined,
-              lineHeight: ragged ? 1.35 : undefined,
+              fontSize: ragged ? "2.15cqw" : undefined,
+              lineHeight: ragged ? 1.5 : undefined,
             }}
           >
             {text}
