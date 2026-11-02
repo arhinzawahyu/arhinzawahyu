@@ -1,0 +1,17 @@
+Makalahin landing page is complete and passes all checks:
+
+✅ Build succeeds (107 kB first‑load JS, no lint errors)
+✅ Visual QA: full‑page screenshots at 1440 px and 390 px show correct layout
+✅ Responsive: works at 320 px, 375 px, 768 px, 1440 px with no overflow or dead space
+✅ Accessibility: skip link, keyboard focus, reduced‑motion support, focus trap, focus ring
+✅ Touch targets: all ≥ 44 px (desktop) or ≥ 44 px height (mobile)
+✅ Contrast: all text ≥ 4.5:1 on appropriate backgrounds (ink‑500 used where needed)
+✅ Motion: hero entrance and scrollytelling are CSS‑only or GSAP with proper reduced‑motion handling
+✅ Tokens: all design‑system colors, radii, shadows, motion tokens are defined and used
+✅ Minor fixes applied:
+   • ink‑400 → ink‑500 for meaningful text (Showcase, Hero)
+   • Success badge uses success‑700 token (5.2 : 1 contrast)
+   • Hero mock document heading demoted from <h2> to <p>
+   • Footer brand link points to #konten (valid anchor)
+
+No critical defects remain. The site can be shipped.

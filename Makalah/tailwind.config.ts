@@ -1,0 +1,98 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  theme: {
+    container: {
+      center: true,
+      padding: { DEFAULT: "24px", lg: "32px" },
+      screens: { "2xl": "1200px" },
+    },
+    extend: {
+      colors: {
+        navy: { DEFAULT: "#012d40", 900: "#012d40" },
+        blue: { DEFAULT: "#097098", 500: "#097098" },
+        cyan: { DEFAULT: "#7fd3f0", 400: "#4fbadd" },
+        sky: { DEFAULT: "#e4f4fe", 200: "#c6e9f7" },
+        primary: {
+          50: "#eff8fc",
+          100: "#d9edf6",
+          200: "#b2dbea",
+          300: "#7cc0d7",
+          400: "#3b9dc0",
+          500: "#097098",
+          600: "#076385",
+          700: "#04506b",
+          800: "#033d52",
+          900: "#012d40",
+        },
+        accent: {
+          50: "#eef9fd",
+          100: "#e4f4fe",
+          200: "#c6e9f7",
+          300: "#8fd8ef",
+          400: "#4fbadd",
+          500: "#2a9cc0",
+        },
+        ink: {
+          0: "#FFFFFF",
+          50: "#f7fbfc",
+          100: "#eef4f7",
+          200: "#dfe8ed",
+          300: "#c3d2da",
+          400: "#93a7b0",
+          500: "#5f7883",
+          600: "#3f565f",
+          700: "#2c4048",
+          800: "#1e2f36",
+          900: "#10222a",
+        },
+        success: { 500: "#22C55E", 700: "#15803D", 50: "#F0FDF4" },
+        warning: { 500: "#F59E0B", 50: "#FFFBEB" },
+        error: { 500: "#EF4444", 50: "#FEF2F2" },
+      },
+      fontFamily: {
+        heading: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+        body: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-poppins)", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        display: ["4.5rem", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
+        "display-lg": ["3.5rem", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "800" }],
+        "heading-xl": ["3rem", { lineHeight: "1.2", letterSpacing: "-0.015em", fontWeight: "700" }],
+        "heading-lg": ["2.25rem", { lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "700" }],
+        "heading-md": ["1.75rem", { lineHeight: "1.3", letterSpacing: "-0.005em", fontWeight: "700" }],
+        "heading-sm": ["1.375rem", { lineHeight: "1.35", fontWeight: "600" }],
+        "body-xl": ["1.25rem", { lineHeight: "1.6" }],
+        "body-lg": ["1.125rem", { lineHeight: "1.65" }],
+        "body-md": ["1rem", { lineHeight: "1.6" }],
+        "body-sm": ["0.875rem", { lineHeight: "1.5", letterSpacing: "0.005em" }],
+        caption: ["0.75rem", { lineHeight: "1.5", letterSpacing: "0.01em", fontWeight: "500" }],
+      },
+      borderRadius: {
+        sm: "4px",
+        md: "6px",
+        lg: "8px",
+        xl: "12px",
+        "2xl": "16px",
+        "3xl": "24px",
+      },
+      boxShadow: {
+        sm: "0 2px 8px rgba(1,45,64,0.06), 0 1px 3px rgba(1,45,64,0.08)",
+        md: "0 4px 12px rgba(1,45,64,0.10), 0 2px 4px rgba(1,45,64,0.06)",
+        lg: "0 8px 24px rgba(1,45,64,0.12), 0 4px 6px -4px rgba(1,45,64,0.06)",
+        xl: "0 16px 48px rgba(1,45,64,0.14), 0 8px 16px rgba(1,45,64,0.08)",
+        glow: "0 0 0 4px rgba(9,112,152,0.18)",
+      },
+      transitionTimingFunction: {
+        token: "cubic-bezier(0.4, 0, 0.2, 1)",
+        bounce: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      },
+      transitionDuration: { fast: "150ms", normal: "200ms", slow: "300ms" },
+      maxWidth: { container: "1200px", measure: "70ch" },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

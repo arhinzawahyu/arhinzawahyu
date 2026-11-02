@@ -1,0 +1,1 @@
+Get-ChildItem "C:\arhinzawahyu\Makalah\components\*.tsx" | Select-String -Pattern 'bg-[a-z0-9-]+' | Select-Object -ExpandProperty Line | ForEach-Object { "$_" } | Sort-Object -Unique | Format-Table -AutoSize -Wrap | Select-Object -First 60

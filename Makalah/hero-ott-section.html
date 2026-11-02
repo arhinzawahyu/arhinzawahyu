@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>OTT Hero Section - Professional Implementation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --fg: #e5e5e5;
+      --muted: #7a7a8a;
+      --accent: #e50914;
+      --glass: rgba(255,255,255,0.08);
+      --glass-border: rgba(255,255,255,0.12);
+      --scrim-lr: rgba(0,0,0,0.95);
+      --scrim-tb: rgba(0,0,0,1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Enhanced Gradient Scrim (kiri→kanan + bawah→atas) - lebih realistis */
+    .scrim-lr-tb {
+      background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.48) 30%, transparent 60%),
+                    linear-gradient(180deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.24) 40%, transparent 75%);
+      position: absolute;
+      inset: 0;
+      transition: opacity .3s ease;
+    }
+
+    /* Glassmorphism Pill - lebih canggih */
+    .glass-pill {
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 9999px;
+      box-shadow: 0 4px 32px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.05);
+      transition: all .25s cubic-bezier(.4,.0,.2,1);
+    }
+    .glass-pill:hover {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.15);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 40px rgba(0,0,0,.2);
+    }
+
+    /* Carousel indicator - lebih unik */
+    .indicator-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.3);
+      position: relative;
+      transition: all .3s cubic-bezier(.4,.0,.2,1);
+    }
+    .indicator-dot::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .indicator-dot.active {
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(229,9,20,.5);
+    }
+    .indicator-dot.active::before {
+      opacity: 1;
+      animation: pulse 2s infinite;
+    }
+
+    /* Micro-interactions */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: .8; }
+      50% { transform: scale(1.6); opacity: 0; }
+    }
+    @keyframes ping {
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+    .animate-ping {
+      animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Focus ring */
+    .focus-ring:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      position: relative;
+    }
+
+    /* Header glassmorphic - lebih bersih */
+    .header-glass {
+      background: rgba(10,10,15,.6);
+      backdrop-filter: blur(32px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* Hover effect untuk CTA */
+    .cta-primary {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent);
+      transition: left .4s ease;
+    }
+    .cta-primary:hover::after {
+      left: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER / TOP BAR ========== -->
+  <header class="fixed top-0 left-0 right-0 z-50 header-glass">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <h1 class="text-sm font-semibold uppercase tracking-wider text-[var(--muted)]">STREAMING</h1>
+      <div class="flex items-center gap-4">
+        <button class="glass-pill px-4 py-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--fg)] focus-ring">Masuk</button>
+        <button class="relative inline-flex items-center gap-2 text-sm font-medium focus-ring"
+                style="color: var(--accent)"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--fg)]">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Daftar
+          <span class="absolute -top-0.5 -right-1 w-3 h-3 rounded-full bg-[var(--accent)] animate-ping"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO SECTION ========== -->
+  <main class="relative pt-20 overflow-x-hidden">
+
+    <!-- Background Image (Spider-Man placeholder) -->
+    <div class="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 border border-[rgba(255,255,255,.03]) shadow-2xl">
+      <img
+        src="https://images.unsplash.com/photo-1609751874575-bd8c9a8e533d?w=1200&h=630&fit=crop"
+        alt="Spider-Man: No Way Home - Hero Key Art"
+        class="w-full h-full object-cover object-right top-0"
+        loading="lazy"
+      />
+
+      <!-- Gradient Scrim: horizontal + vertical -->
+      <div class="scrim-lr-tb absolute inset-0"></div>
+
+      <!-- Hero Content: Text Left / Art Right -->
+      <div class="relative flex min-h-full flex-col py-20 px-6 md:flex-row md:items-end md:py-32">
+        <div class="flex-1 md:w-[520px] mb-8 md:mb-0 md:pr-8">
+          <!-- Eyebrow / Overline -->
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--muted)] mb-4 block">FILM</p>
+
+          <!-- Rating Badges -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="glass-pill px-3 py-1 text-xs font-medium">2026</span>
+            <span class="glass-pill px-3 py-1 text-xs font-medium">13+</span>
+            <span class="glass-pill px-3 py-1 text-xs font-medium">HD</span>
+            <span class="glass-pill px-3 py-1 text-xs font-medium">2j 28m</span>
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold leading-tight mb-6">
+            Spider-Man: No Way Home
+          </h1>
+
+          <!-- Description -->
+          <p class="text-[var(--muted)] text-lg md:text-xl leading-relaxed mb-8 max-w-md">
+            Peter Parker tak lagi bisa membedakan kehidupan normal dan tanggung jawab sebagai superhera. Saat identitasnya terbongkar, ia meminta bantuan Doctor Strange — tapi mantra itu justru membuka multiverse dan mengundang ancaman dari dimensi lain.
+          </p>
+
+          <!-- Meta info row -->
+          <div class="flex flex-wrap items-center gap-4 mb-8 text-sm text-[var(--muted)]">
+            <span class="flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              Aksi, Petualangan, Fantasi
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+              </svg>
+              Trailer tersedia
+            </span>
+          </div>
+
+          <!-- Primary CTA -->
+          <button class="focus-ring inline-flex items-center gap-3 px-10 py-4.5 text-lg font-bold text-white bg-[var(--accent)] rounded-[8px] hover:bg-[#f40612] active:scale-[0.97] transition-all duration-200 cta-primary"
+                  aria-label="Putar Spider-Man: No Way Home">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span>Putar Sekarang</span>
+          </button>
+
+          <!-- Secondary CTA -->
+          <button class="focus-ring ml-4 inline-flex items-center gap-2 px-10 py-4.5 text-lg font-bold border-2 border-[var(--glass-border)] bg-transparent text-[var(--fg)] rounded-[8px] hover:bg-[var(--glass)] hover:border-transparent active:scale-[0.97] transition-all duration-200 glass-pill"
+                  aria-label="Tambahkan ke Daftar Saya"
+                  role="button"
+                  tabindex="0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="4 7 4 4 20 4 20 7"></polyline>
+              <line x1="9" y1="20" x2="15" y2="20"></line>
+              <line x1="12" y1="4" x2="12" y2="10"></line>
+            </svg>
+            <span>+ Daftar Saya</span>
+          </button>
+        </div>
+
+        <!-- Carousel / Pagination -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+          <button class="indicator-dot active" aria-label="Slide 1 of 3"></button>
+          <button class="indicator-dot" aria-label="Slide 2 of 3"></button>
+          <button class="indicator-dot" aria-label="Slide 3 of 3"></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Minimal carousel init - no dependency
+    const dots = document.querySelectorAll('.indicator-dot');
+    let current = 0;
+    const total = dots.length;
+
+    function goToSlide(n) {
+      dots.forEach(d => d.classList.remove('active'));
+      dots[n].classList.add('active');
+      current = n;
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => goToSlide(i));
+    });
+
+    // Auto-slide dengan prefers-reduced-motion check
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        goToSlide((current + 1) % total);
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>

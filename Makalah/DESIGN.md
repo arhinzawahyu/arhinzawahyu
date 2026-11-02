@@ -1,65 +1,221 @@
-# DESIGN.md — Makalahin
+# Makalahin — Design System
 
-## THESIS
-Academic writing tools in Indonesia are either Word templates or paywalled chatbot wrappers. Makalahin is a **desk**: an A4 sheet you assemble section by section, with PUEBI/EYD checking and national-standard margins already in the geometry. The sheet is the product; everything else is scaffolding around it.
+Single source of truth for the landing page. Tokens live in `tailwind.config.ts`; primitives in `app/globals.css`.
 
-## OWN-WORLD
-Two worlds, one codebase. The app keeps the ink/mint world; the landing runs a scoped sub-world.
+---
 
-**App world** (`.dashboard`, `components/auth.tsx`, `components/toast.tsx` — everywhere outside `.lp`):
+## 1. Visual world
+
+**Philosophy:** Tangible Academic Craft. The page is a printed academic document resting on a lit study desk, addressed to a faculty committee. Modern skeuomorphism, not nostalgia: paper depth, key-cap buttons, top-left light source.
+
+**Mode:** Persuade (marketing surface). **Dial:** ENERGY 2 / RHYTHM 3 / MOTION 2 — calm surface, section composition changes on purpose, motion arrives once per section.
+
+Rules that follow from the metaphor:
+
+- Four brand hues only (dark teal family). Saturated teal is for action and numerals, never for large surfaces.
+- White page, deep-teal ink. Every shadow is tinted navy-teal (`rgba(1,45,64,…)`), never grey.
+- One light source: top-left. Highlights sit on top edges, shadows fall bottom-right.
+- No illustration, no gradient mesh, no grid or dot background, no glow.
+- Hairline rules (1px, `ink-200`) are the structural motif: every list, band, and footer block is separated by one.
+- Motion is a *settling* motion: things arrive from slightly below and stop. Nothing floats or loops except the caret, because the product writes.
+
+**Why these decisions** (one line each, R-31):
+
+- Hero is a statement column beside one real document sheet that bleeds off the right edge and off the section bottom, so the page sits on the desk rather than floating over it: the surface sells a document, so the document is the object you see and the copy keeps a single focal point.
+- The sheet is a school paper, not a card: hairline running head, centered Times New Roman title, justified indented body, dashed reference rule, and a printed footer (`Margin 4-4-3-3 · halaman 1 · TNR 12/spasi 1,5`). The mock is the deliverable, shown in the typeface the campus template actually enforces.
+- No kicker above the h1: the heading carries its own weight, and a label pill above a headline is a ban, not a style.
+- The hero closes on a colophon (template source, output file, price) laid out as title-page metadata rows, not a three-up stat band: the product has no usage numbers yet, so it shows only claims it can prove.
+- `#tentang` opens with a dark statement panel beside the problem list: the darkest surface marks the company's position, and asymmetry keeps the section from reading as a card grid.
+- Section composition deliberately varies: statement + bleeding sheet (hero), panel + list (tentang), sticky heading + numbered rows (cara kerja), lead block + stacked list (kapabilitas), sticky stage + crossfade panels (template), statement + checklist (biaya), split accordion (tanya), dark banner (penutup).
+- Section tints stay inside the four brand hues (`ink-50`, `sky`, `white`) so grouping is visible without striped alternation.
+- Radius is small and varied by role (4/6/8/12/16/24): pill-everything flattens hierarchy and reads as generic.
+
+---
+
+## 2. Color
+
+Semantic tokens first; never author a hex inside a component.
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| canvas | `#FFFFFF` | page, sheet |
-| ice | `#E3F6F5` | inert surfaces |
-| mint | `#BAE8E8` | borders, accents, progress |
-| ink | `#272343` | text, primary buttons |
+| `primary` (navy) | `#012d40` | Headings, statement panel, footer |
+| `secondary` (blue) | `#097098` | Action, focus ring, links, icon accents |
+| `tertiary` (teal) | `#055a7b` | Button face base, pressed depth |
+| `neutral` (sky) | `#e4f4fe` | Tinted surfaces, selection |
+| `surface` | `#f9fcfe` | Page, cards, paper sheets |
+| `on-tertiary` | `#f9fcfe` | Text on action surfaces |
 
-**Landing world** (scoped by the `.lp` class on `app/page.tsx`; overrides `--color-ink/ice/mint/line` and adds `--color-brand/navy/surface/slate`):
+Derived scales:
 
-| Token | Hex | Role |
+- `primary-50 #eff8fc` · `100 #d9edf6` · `200 #b2dbea` · `300 #7cc0d7` · `400 #3b9dc0` · `500 #097098` · `600 #076385` · `700 #04506b` · `800 #033d52` · `900 #012d40`
+- `accent-50 #eef9fd` · `100 #e4f4fe` · `200 #c6e9f7` · `300 #8fd8ef` · `400 #4fbadd` · `500 #2a9cc0`
+
+Neutrals are the `ink` scale (`50 #f7fbfc` → `900 #10222a`), teal-undertoned so they never fight the brand hues.
+
+Semantic: `success 500/700`, `warning 500`, `error 500`. Used only inside mock UI, never as brand color.
+
+### Contrast contract
+
+- Body text on white: `ink-600 #3f565f` (7.9:1). Minimum allowed on white: `ink-500 #5f7883` (4.7:1).
+- Secondary text on `ink-50`: `ink-600`. On navy: `white/75` or lighter.
+- `ink-400 #93a7b0` never carries meaning; hairlines only.
+- White on `cyan` (`#7fd3f0`) fails — forbidden. Button labels sit on the gradient's darkened mid stop (`#065f80`, 6.2:1).
+- `primary-300 #7cc0d7` is used for large decorative numerals only (steps, problem order); every numeral is duplicated by the real `<ol>` order.
+- `sky` is a surface, never a text color.
+
+---
+
+## 3. Typography
+
+| Family | Var | Job |
 | --- | --- | --- |
-| brand | `#0062FF` | primary CTA, active rail, links |
-| navy | `#051E57` | headings |
-| surface | `#F7F9FC` | pale hero band, active stage block |
-| slate | `#5B6B8C` | body copy, meta |
-| line | `#DBE3F3` | hairlines, card borders |
+| Plus Jakarta Sans | `--font-jakarta` | `h1–h4`, buttons, wordmark |
+| Inter | `--font-inter` | Body copy, UI labels, mock document text |
+| Poppins | `--font-poppins` | Decorative numerals and `Rp0` |
 
-Materials — no blur anywhere (`backdrop-filter` was removed; it read as heavy):
-- **Hairline cards** — white, `1px` line border, `16px` radius, `0 18px 40px -28px rgba(5,30,87,.28)`. Landing and app panels.
-- **3D skeuomorphic buttons** — app only, `0 4px 0` ink/mint edge. Hover lifts, active presses flat. Landing CTAs use flat `.btn-brand` (brand fill, no edge).
-- **Chips** — `.chip`: pale surface, line border, full radius, mono uppercase 11px.
+Loaded via `next/font/google` with `display: swap`. Jakarta Sans for headings because it is a humanist grotesque with a scholarly calm; Inter for body because it holds 14–16px UI text; Poppins only for numerals, where its geometric bowls read as typeset figures.
 
-Landing grammar (Paperpal-derived): 600-weight headings, `-0.02em` tracking, rounded chips above each section, generous gutters (`max-w-[1240px] px-5`), metric strips with vertical dividers, `TERMS`/`INCLUDED` mono rows in cards.
+The mock document is the one exception: it is set in Times New Roman with a hanging indent, because that is the typeface campus templates enforce. Zero extra bytes, and it makes the preview read as the deliverable rather than a stylised sketch of one.
 
-Type: Plus Jakarta Sans 500/700/800 for everything human, JetBrains Mono 500 for labels, folios, PUEBI findings, and numeric chrome. Icons RemixIcon. Motion: Lenis scroll + GSAP ScrollTrigger on the landing; CSS transitions only inside the app. The hero carries one pointer accent, `components/ui/hero-designali.tsx`: a 24-trail ink ribbon in brand hue that fades out behind the copy, tying cursor motion to the sheet as object.
+### Scale
 
-## STORY
-Landing = one scrollytelling argument:
-1. Hero: the sheet, half-built, tilted.
-2. `cara-kerja`: sticky sheet assembling as you scroll — cover → BAB I → sitasi → Daftar Pustaka.
-3. `format`: margin/typography proof (4 cm atas, 4 cm kiri, 3 cm kanan/bawah; 12pt; spasi 1,5).
-4. Pricing: one honest tariff (`Rp 29.000/bulan`) plus a Kampus band. No free tier. Note: *harga rencana — penagihan belum aktif di versi ini*.
-5. Footer.
+| Token | Size / line-height | Tracking | Weight |
+| --- | --- | --- | --- |
+| `display` | 72 / 1.1 | −0.02em | 800 |
+| `display-lg` | 56 / 1.15 | −0.02em | 800 |
+| `heading-xl` | 48 / 1.2 | −0.015em | 700 |
+| `heading-lg` | 36 / 1.25 | −0.01em | 700 |
+| `heading-md` | 28 / 1.3 | −0.005em | 700 |
+| `heading-sm` | 22 / 1.35 | 0 | 600 |
+| `body-xl` | 20 / 1.6 | 0 | 400 |
+| `body-lg` | 18 / 1.65 | 0 | 400 |
+| `body-md` | 16 / 1.6 | 0 | 400 |
+| `body-sm` | 14 / 1.5 | +0.005em | 400 |
+| `caption` | 12 / 1.5 | +0.01em | 500 |
 
-App = dashboard (list, quota, search) → 5-step builder (Identitas → BAB I–III → Pustaka) → live A4 preview → PDF.
+Section headings are clamped by eye: `text-heading-lg` → `md:text-[2.75rem]`. Display tracking floor is −0.04em. Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`, measure capped at 70ch.
 
-## FIRST VIEWPORT
-Desktop 1440: solid white rounded-xl navbar (landing sub-world), navy 600-weight headline, brand CTA + ghost secondary, and the A4 sheet in a white hairline card on the right. Mobile: nav collapses to mark + CTA; sheet drops below the copy.
+Uppercase tracking is reserved for micro-labels inside mock documents (`.14em`, 10–11px). It is never used as a kicker above a section heading.
 
-Mobile 390: nav collapses to mark + CTA; sheet drops below the copy at full width. Body text on the miniature sheet renders ~7.7px — accepted as an honest miniature, not a bug. Real reading size appears in the builder preview (~14px at 700px width) and in the PDF.
+---
 
-## FORM / seed
-- `.sheet` is a container-query context; all page geometry is `cqw` so one stylesheet serves preview and print. Scale truth: `1pt ≈ 0.1683cqw`; A4 12pt body = `2.02cqw`; padding `19.05 / 14.29 / 14.29 / 19.05cqw`.
-- `.sheet-body` is the true print scale; cover uses rescaled inline sizes so it reads at both sizes.
-- Fonts and colors come from CSS custom properties in `app/globals.css`; nothing hardcodes a hex twice.
-- Toasts are solid white panels, top-right (`fixed right-4 top-28`), never `alert()`. Dialogs are `<dialog>` + `.panel`.
-- Reduced-motion disables Lenis, ScrollTrigger, and the hero pointer trail.
+## 4. Space, layout, breakpoints
 
-## FINISH
-Shipped only when all hold:
-- `npx tsc --noEmit` clean, `next build` green.
-- `node --no-warnings scripts/check.mjs` → PUEBI findings, APA ordering, `%PDF-` header, ≥3 pages, A4 box `595.28×841.89`.
-- `node scripts/shoot.mjs` green: register → create → generate → plant PUEBI error → cite → export, `errors: []`.
-- Screenshots at 1440 and 390 reviewed for both landing and app; no CTA covered, no clipped toast, no dev-only artifacts.
-- Every interactive control reachable by keyboard with a visible focus ring; contrast ≥ 4.5:1 for body text on ice.
+4px grid. Allowed steps: 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 128.
+
+- Container: `max-width 1200px`, centered, padding 24px (≥1024px: 32px).
+- Section rhythm: `py-20` mobile → `py-32` desktop (≥120px), always separated by a 1px `ink-200` rule.
+- Grid gaps: 16/24/32. Never 20 or 36.
+- Prose measure 70ch (720px reading width); workspace/dashboard blocks may reach the 1200px container.
+
+| Breakpoint | Width | Layout shift |
+| --- | --- | --- |
+| (base) | < 640 | single column, stacked CTAs, mobile menu |
+| `sm` | 640 | 2-up small blocks, numeral rails |
+| `md` | 768 | 2-col split begins, fact band goes 3-up |
+| `lg` | 1024 | sticky heading/stage engages, 2-col sections |
+| `xl` | 1280 | container caps at 1200 |
+
+---
+
+## 5. Radius & elevation
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `sm` | 4px | checkboxes, tags |
+| `md` | 6px | inputs, logo mark |
+| `lg` | 8px | buttons (key-cap override: 10px) |
+| `xl` | 12px | cards, panels |
+| `2xl` | 16px | hero frame, statement panel, banner |
+| `3xl` | 24px | sheets |
+
+Five elevation tiers, all lit from the top-left:
+
+| Tier | Surface | Shadow |
+| --- | --- | --- |
+| 0 Desk | page (`surface`, faint teal wash) | none |
+| 1 Paper | cards (`.e1`) | `0 1px 2px rgba(1,45,64,.05), 0 4px 10px -4px rgba(1,45,64,.1)` + 1px `ink-200` |
+| 2 Raised tool | controls, scrollytelling panel (`.e2`) | `inset 0 1px 0 rgba(255,255,255,.8)` + `0 1px 2px rgba(1,45,64,.06), 0 6px 14px -6px rgba(1,45,64,.14)` |
+| 3 Hover | same as tier 2 (`.e3`) | `lg`, `translateY(-2px)` or `scale(1.015)`, 300ms `power2.out` |
+| 4 Overlay | modals | 48px blur + `.e3` — **not implemented**: no overlay exists yet |
+
+Elevation is declared once: either a 1px border or a shadow, never both as the same emphasis. Cards use `xl`; a panel inside a card drops to `md`. Never two `xl` shadows nested.
+
+---
+
+## 6. Components
+
+### Button (`components/Button3D.tsx`)
+
+Two variants, both key-caps.
+
+- `.skeu` — primary. `#08708f → #065f80 → #044b64` vertical gradient, `on-tertiary` text, 10px radius, inset top highlight, inset bottom shade, 4px hard drop shadow that shrinks to 2px on `:active` while the face moves down 3px. The extra rounding vs the 8px token is deliberate: a key-cap needs it to read as pressable.
+- `.skeu-quiet` — secondary. White→`ink-50` face, `primary-700` text, 3px hard shadow.
+- Focus: global `:focus-visible` ring, 2px `secondary`, 3px offset.
+- Minimum hit area 44×44px, enforced by padding.
+- No transition longer than 300ms; press feedback is immediate.
+
+### Rule (hairline)
+
+`border-ink-200` 1px. It is the only structural divider. Lists use `border-t` on the first item and `border-b` on the rest, never a wrapper card.
+
+### Statement panel
+
+`bg-navy` + `rounded-2xl`, no shadow, white text, `white/75` for secondary. One per page (`#tentang`), sticky on `lg`.
+
+### Paper (`.paper`)
+
+`surface` sheet, `ink-200` hairline, inset top highlight plus one navy-tinted cast shadow. Used for the hero document and the scrollytelling panels. The hero sheet is one object: flush to the right edge and the section bottom, left corners rounded, no backing sheets and no floating slip — depth comes from the cast shadow and the printed furniture, not from stacked decoration.
+
+### Glass
+
+Not part of this world. Translucency is limited to the scrolled navbar's `bg-white/85` + `backdrop-blur-md`; nothing else blurs.
+
+### Navbar
+
+Fixed, 64px (72px on `md`). Transparent over the hero; on scroll gains `bg-white/85` + hairline + blur. Active link is marked by a 2px navy underline plus weight, not a pill. Mobile: white sheet under the bar with hairline-separated rows, focus moved to the first link, `Esc` closes, page scroll locked.
+
+---
+
+## 7. Motion
+
+| Token | Value |
+| --- | --- |
+| `fast` | 150ms |
+| `normal` | 200ms |
+| `slow` | 300ms |
+| easing `token` | `cubic-bezier(0.4, 0, 0.2, 1)` |
+| easing `bounce` | `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+
+Principles:
+
+1. **Entrance must not depend on JS.** Hero uses pure CSS: `.rise` (800ms, `cubic-bezier(0.16,1,0.3,1)`, staggered 0/90/170/240ms) for copy and `.hero-sheet` (900ms, 120ms delay) which settles the document down into the desk with translate+opacity only, so its flush edges never break.
+2. One authored moment per section; no identical entrance on every section. Below the fold, `Reveal` runs `gsap.fromTo` with `immediateRender: false` so SSR output keeps content for full-page captures. Cards pass `tilt` and settle from `rotateX 2deg` to 0 on a 900px perspective; text blocks rise untilted.
+3. Elevation ladder `.e1`–`.e3` (see §5) is the only shadow vocabulary; hover lifts one level over `300ms power2.out`, never scales the layout box.
+4. Scrollytelling: three panels crossfade over one sticky stage; the stage label names the step so inactive panels are never dimmed into illegibility.
+5. `prefers-reduced-motion: reduce` disables Lenis, drops animation/transition to ~0, and leaves every element at final state. The hero caret stops blinking and the scroll-progress bar is hidden, so it never shows a false reading.
+6. Page progress is CSS-only: a 2px `scroll-progress` bar on the navbar's bottom edge driven by `animation-timeline: scroll(root block)`. No rAF loop, no scroll listener.
+7. Only one looping animation exists: the caret blink in the h1, because the product writes.
+8. No motion may cause layout shift, and no interaction feedback exceeds 800ms.
+
+---
+
+## 8. Content rules
+
+- No statistics, testimonials, campus logos, or user counts until real ones exist.
+- Every number on the page is a product fact: `Rp0`, margin `4-4-3-3`, `spasi 1,5`, APA 7.
+- Mock documents are labelled "Contoh tampilan, bukan dokumen nyata."
+- Navigation only points at sections that exist on this page.
+- No generic filler copy and no stock media: if it is not true, it is not on the page.
+
+---
+
+## 9. Accessibility
+
+- `lang="id"`, one `h1`, no skipped heading levels.
+- Skip link to `#konten`, visible on focus.
+- All interactive elements reachable by keyboard with a visible focus ring and ≥44px hit area.
+- Decorative iconography `aria-hidden`; Phosphor icons always `weight="bold"`.
+- Mock document UI is presentational: no form controls that pretend to be real.
+- Accordion uses `aria-expanded` + `aria-controls`; the mobile menu traps focus order and closes on `Esc`.
+- No color-only state signalling. Contrast checked against the full gradient area, not one point.
