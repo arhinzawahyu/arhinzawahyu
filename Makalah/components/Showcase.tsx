@@ -73,7 +73,7 @@ export function Showcase() {
     <section
       id="template"
       ref={section}
-      className="relative scroll-mt-24 overflow-clip border-y border-ink-200 bg-ink-50/60 py-20 md:py-32"
+      className="relative scroll-mt-24 overflow-clip seam bg-ink-50/60 py-20 md:py-32"
     >
       <div className="container">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">

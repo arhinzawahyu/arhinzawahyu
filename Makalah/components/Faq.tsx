@@ -28,7 +28,7 @@ export function Faq() {
   const base = useId();
 
   return (
-    <section id="tanya" className="scroll-mt-24 border-t border-ink-200 bg-white py-20 md:py-32">
+    <section id="tanya" className="scroll-mt-24 seam bg-white py-20 md:py-32">
       <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <h2 className="font-heading text-heading-lg text-navy md:text-heading-xl">

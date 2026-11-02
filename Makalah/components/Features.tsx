@@ -21,7 +21,7 @@ const secondary = [
 
 export function Features() {
   return (
-    <section id="fitur" className="scroll-mt-24 border-t border-ink-200 py-20 md:py-32">
+    <section id="fitur" className="scroll-mt-24 seam py-20 md:py-32">
       <div className="container">
         <Reveal className="max-w-[58rem]">
           <h2 className="font-heading text-heading-lg leading-[1.15] text-navy md:text-[2.75rem]">

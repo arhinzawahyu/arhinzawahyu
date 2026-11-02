@@ -26,7 +26,7 @@ export function Steps() {
   return (
     <section
       id="cara-kerja"
-      className="scroll-mt-24 border-t border-ink-200 bg-ink-50/50 py-20 md:py-32"
+      className="scroll-mt-24 seam bg-ink-50/50 py-20 md:py-32"
     >
       <div className="container grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
         <Reveal className="self-start lg:sticky lg:top-28">

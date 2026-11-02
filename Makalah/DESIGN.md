@@ -15,18 +15,18 @@ Rules that follow from the metaphor:
 - Four brand hues only (dark teal family). Saturated teal is for action and numerals, never for large surfaces.
 - White page, deep-teal ink. Every shadow is tinted navy-teal (`rgba(1,45,64,…)`), never grey.
 - One light source: top-left. Highlights sit on top edges, shadows fall bottom-right.
-- No illustration, no gradient mesh, no grid or dot background, no glow.
-- Hairline rules (1px, `ink-200`) are the structural motif: every list, band, and footer block is separated by one.
+- One illustration, in the hero only: flat vector line art, teal on transparent, no background plate or tinted card behind it. No gradient mesh, no grid or dot background, no glow.
+- Hairline rules (1px, `ink-200`) separate blocks inside a section. Sections are separated by `.seam` (see §6), never by a border or a hard tint step.
 - Motion is a *settling* motion: things arrive from slightly below and stop. Nothing floats or loops except the caret, because the product writes.
 
 **Why these decisions** (one line each, R-31):
 
-- Hero is a statement column beside one real document sheet that bleeds off the right edge and off the section bottom, so the page sits on the desk rather than floating over it: the surface sells a document, so the document is the object you see and the copy keeps a single focal point.
-- The sheet is a school paper, not a card: hairline running head, centered Times New Roman title, justified indented body, dashed reference rule, and a printed footer (`Margin 4-4-3-3 · halaman 1 · TNR 12/spasi 1,5`). The mock is the deliverable, shown in the typeface the campus template actually enforces.
+- Hero is a statement column beside one flat illustration, placed on the same paper surface as the copy so the two read as one object: the copy is the argument, the drawing is the deliverable being handed over.
+- The illustration keeps a transparent background and is never dropped into a card, a tinted panel, or a framed plate: a plated illustration would invent a second surface the world does not have.
 - No kicker above the h1: the heading carries its own weight, and a label pill above a headline is a ban, not a style.
 - The hero closes on a colophon (template source, output file, price) laid out as title-page metadata rows, not a three-up stat band: the product has no usage numbers yet, so it shows only claims it can prove.
 - `#tentang` opens with a dark statement panel beside the problem list: the darkest surface marks the company's position, and asymmetry keeps the section from reading as a card grid.
-- Section composition deliberately varies: statement + bleeding sheet (hero), panel + list (tentang), sticky heading + numbered rows (cara kerja), lead block + stacked list (kapabilitas), sticky stage + crossfade panels (template), statement + checklist (biaya), split accordion (tanya), dark banner (penutup).
+- Section composition deliberately varies: statement + illustration (hero), panel + list (tentang), sticky heading + numbered rows (cara kerja), lead block + stacked list (kapabilitas), sticky stage + crossfade panels (template), statement + checklist (biaya), split accordion (tanya), dark banner (penutup).
 - Section tints stay inside the four brand hues (`ink-50`, `sky`, `white`) so grouping is visible without striped alternation.
 - Radius is small and varied by role (4/6/8/12/16/24): pill-everything flattens hierarchy and reads as generic.
 
@@ -157,7 +157,11 @@ Two variants, both key-caps.
 
 ### Rule (hairline)
 
-`border-ink-200` 1px. It is the only structural divider. Lists use `border-t` on the first item and `border-b` on the rest, never a wrapper card.
+`border-ink-200` 1px. It divides blocks inside a section. Lists use `border-t` on the first item and `border-b` on the rest, never a wrapper card.
+
+### Seam (`.seam`)
+
+Section boundary. A 1px `ink-200` hairline plus an 18px gradient falling from `rgba(1,45,64,0.055)` to transparent, drawn as `::after` on the section, pointer-events none. It reads as the shadow a sheet casts on the sheet beneath it, so consecutive sections separate tonally instead of by stripe. Applied to every landing section except the hero; never combined with `border-t`.
 
 ### Statement panel
 
@@ -165,7 +169,7 @@ Two variants, both key-caps.
 
 ### Paper (`.paper`)
 
-`surface` sheet, `ink-200` hairline, inset top highlight plus one navy-tinted cast shadow. Used for the hero document and the scrollytelling panels. The hero sheet is one object: flush to the right edge and the section bottom, left corners rounded, no backing sheets and no floating slip — depth comes from the cast shadow and the printed furniture, not from stacked decoration.
+`surface` sheet, `ink-200` hairline, inset top highlight plus one navy-tinted cast shadow. Used for the scrollytelling panels. One object per panel: depth comes from the cast shadow and the printed furniture, not from stacked decoration.
 
 ### Glass
 
@@ -189,7 +193,7 @@ Fixed, 64px (72px on `md`). Transparent over the hero; on scroll gains `bg-white
 
 Principles:
 
-1. **Entrance must not depend on JS.** Hero uses pure CSS: `.rise` (800ms, `cubic-bezier(0.16,1,0.3,1)`, staggered 0/90/170/240ms) for copy and `.hero-sheet` (900ms, 120ms delay) which settles the document down into the desk with translate+opacity only, so its flush edges never break.
+1. **Entrance must not depend on JS.** Hero uses pure CSS: `.rise` (800ms, `cubic-bezier(0.16,1,0.3,1)`) staggered by `animationDelay` across h1 → body → illustration → actions → colophon (0/90/120/170/240ms). The illustration settles in the same ripple as the copy because it is one object with it, not a plate dropped in.
 2. One authored moment per section; no identical entrance on every section. Below the fold, `Reveal` runs `gsap.fromTo` with `immediateRender: false` so SSR output keeps content for full-page captures. Cards pass `tilt` and settle from `rotateX 2deg` to 0 on a 900px perspective; text blocks rise untilted.
 3. Elevation ladder `.e1`–`.e3` (see §5) is the only shadow vocabulary; hover lifts one level over `300ms power2.out`, never scales the layout box.
 4. Scrollytelling: three panels crossfade over one sticky stage; the stage label names the step so inactive panels are never dimmed into illegibility.

@@ -4,7 +4,7 @@ import { Button3D } from "./Button3D";
 
 export function CtaBanner() {
   return (
-    <section className="py-20 md:py-32">
+    <section className="seam py-20 md:py-32">
       <div className="container">
         <Reveal tilt className="relative overflow-hidden rounded-2xl bg-navy px-6 py-12 md:px-12 md:py-16">
           <div

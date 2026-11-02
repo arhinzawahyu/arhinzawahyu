@@ -39,7 +39,7 @@ export function About() {
   return (
     <section
       id="tentang"
-      className="scroll-mt-24 border-t border-ink-200 py-20 md:py-32"
+      className="scroll-mt-24 seam py-20 md:py-32"
     >
       <div className="container">
         <Reveal className="max-w-[54rem]">

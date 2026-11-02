@@ -13,7 +13,7 @@ export function Free() {
   return (
     <section
       id="gratis"
-      className="scroll-mt-24 border-t border-ink-200 bg-sky/50 py-20 md:py-32"
+      className="scroll-mt-24 seam bg-sky/50 py-20 md:py-32"
     >
       <div className="container">
         <Reveal>
