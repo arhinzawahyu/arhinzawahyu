@@ -15,7 +15,7 @@ Rules that follow from the metaphor:
 - Four brand hues only (dark teal family). Saturated teal is for action and numerals, never for large surfaces.
 - White page, deep-teal ink. Every shadow is tinted navy-teal (`rgba(1,45,64,…)`), never grey.
 - One light source: top-left. Highlights sit on top edges, shadows fall bottom-right.
-- One illustration, in the hero only: flat vector line art, teal on transparent, no background plate or tinted card behind it. No gradient mesh, no grid or dot background, no glow.
+- One illustration, in the hero only: flat vector line art, teal on transparent, no background plate or tinted card behind it. No gradient mesh, no grid or dot background, no glow — the single exception is the hero desk wash (`.hero-wash`, §5), which is section light, not a background for the drawing.
 - Hairline rules (1px, `ink-200`) separate blocks inside a section. Sections are separated by `.seam` (see §6), never by a border or a hard tint step.
 - Motion is a *settling* motion: things arrive from slightly below and stop. Nothing floats or loops except the caret, because the product writes.
 
@@ -162,6 +162,10 @@ Two variants, both key-caps.
 ### Seam (`.seam`)
 
 Section boundary. A 1px `ink-200` hairline plus an 18px gradient falling from `rgba(1,45,64,0.055)` to transparent, drawn as `::after` on the section, pointer-events none. It reads as the shadow a sheet casts on the sheet beneath it, so consecutive sections separate tonally instead of by stripe. Applied to every landing section except the hero; never combined with `border-t`.
+
+### Hero wash (`.hero-wash`)
+
+Soft light pooling on the desk behind the hero: `radial-gradient(circle at top center, rgba(9,112,152,0.13), transparent 72%)`, absolutely positioned `inset:0` at `z-index:-1` inside a `relative isolate` section, `pointer-events:none`. This is a deliberate, single exception to "no glow" (§2): it is light falling on paper, not decoration on the object, so it never sits behind the illustration as a plate — the section is the surface, the wash is the lamp. Hero only; one per page.
 
 ### Statement panel
 

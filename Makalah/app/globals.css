@@ -218,6 +218,19 @@
       transparent
     );
   }
+  /* Desk lamp wash over the hero: one soft radial fall-off from top center,
+     tuned to the teal ink so it reads as light, not as a colored section. */
+  .hero-wash {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle at top center,
+      rgba(9, 112, 152, 0.13),
+      transparent 72%
+    );
+  }
   /* Entrance for text blocks: rise only, no tilt. */
   .rise {
     animation: rise 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards;

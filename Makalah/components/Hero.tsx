@@ -9,7 +9,11 @@ const colophon = [
 
 export function Hero() {
   return (
-    <section id="atas" className="overflow-clip pb-20 pt-24 md:pb-32 md:pt-32">
+    <section
+      id="atas"
+      className="relative isolate overflow-clip pb-20 pt-24 md:pb-32 md:pt-32"
+    >
+      <div className="hero-wash" aria-hidden="true" />
       <div className="container grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-16">
         <div>
           <h1 className="rise font-heading text-[clamp(2.4rem,4.6vw,4rem)] font-extrabold leading-[1] tracking-[-0.035em] text-navy">
