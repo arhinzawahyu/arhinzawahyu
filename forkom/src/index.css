@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: #dfe4f7;
+    color: #171a1f;
+  }
+  :focus-visible {
+    outline: 2px solid #1b46c2;
+    outline-offset: 2px;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .hair {
+    box-shadow: inset 0 0 0 1px rgba(23, 26, 31, 0.09);
+  }
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.08em] text-muted;
+  }
+  .field {
+    @apply w-full bg-card px-3 py-2.5 text-[13.5px] text-ink rounded-control hair placeholder:text-muted transition-colors duration-150;
+  }
+  .field:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1px #1b46c2, 0 0 0 3px rgba(27, 70, 194, 0.12);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-control bg-accent text-white text-[13.5px] font-medium transition-colors duration-150 hover:bg-[#173BA3] active:translate-y-px;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-3 rounded-control text-[13px] text-secondary transition-colors duration-150 hover:bg-[#ECEAE3] hover:text-ink;
+  }
+  .row-active {
+    background: #EAE8E0;
+  }
+}
+
+/* Skeleton pulse is a load state, not decoration: it stops as soon as data renders. */
+@keyframes sk {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.skeleton {
+  background: #E8E6DF;
+  border-radius: 6px;
+  animation: sk 1.1s ease-in-out infinite;
+}
