@@ -1,15 +1,13 @@
 export const period = 'Oktober 2026'
 
 export const metrics = [
-  { key: 'members', label: 'Anggota aktif', value: '428', delta: '+12', vs: 'vs September', note: '31 bergabung, 19 nonaktif' },
-  { key: 'articles', label: 'Artikel terbit', value: '96', delta: '+8', vs: 'vs September', note: '4 menunggu tinjauan' },
-  { key: 'attendees', label: 'Peserta acara', value: '1.240', delta: '+210', vs: 'vs September', note: '6 acara, 2 workshop' },
-  { key: 'uptime', label: 'Uptime layanan', value: '99,98%', delta: '0,00', vs: 'vs September', note: '8 menit henti, 1 insiden' },
+  { key: 'members', label: 'Total anggota aktif', value: '1.420', delta: '+86', vs: 'vs September', note: '31 bergabung, 9 nonaktif' },
+  { key: 'pubs', label: 'Publikasi draf & terbit', value: '96', delta: '+18', vs: 'vs September', note: '12 draf, 4 menunggu tinjauan' },
+  { key: 'events', label: 'Acara & partisipan', value: '1.240', delta: '+210', vs: 'vs September', note: '6 acara, 2 lokakarya' },
+  { key: 'uptime', label: 'Status server', value: '99,9%', delta: 'stabil', vs: '30 hari', note: 'Satu insiden, 8 menit' },
 ]
 
-export const growth = [
-  268, 286, 279, 302, 318, 311, 336, 349, 344, 372, 395, 428,
-]
+export const growth = [912, 968, 1004, 1031, 1088, 1126, 1170, 1194, 1238, 1290, 1334, 1420]
 
 export const activities = [
   { actor: 'Nadia Prameswari', initials: 'NP', action: 'menerbitkan artikel', target: 'Panduan magang semester gasal', time: '12 menit lalu', kind: 'Artikel' },
@@ -19,30 +17,40 @@ export const activities = [
   { actor: 'Yohana Sinaga', initials: 'YS', action: 'meninjau', target: 'Laporan keuangan September', time: 'Kemarin, 11:02', kind: 'Divisi' },
 ]
 
-export const articles = [
+export const cmsRows = [
   {
     title: 'Kenapa struktur data tetap relevan setelah framework berganti',
     author: 'Nadia Prameswari',
     date: '28 Okt 2026',
     tag: 'Kurikulum',
-    read: '7 menit',
+    status: 'Published',
+    views: '1.284',
     excerpt:
       'Tiga alumni menceritakan bagian dasar yang masih mereka pakai setiap hari di pekerjaan, dari antrean tugas sampai pembacaan log.',
-    featured: true,
   },
   {
     title: 'Catatan lokakarya Git: 31 peserta, 9 konflik merge',
     author: 'Rizky Adhitama',
     date: '24 Okt 2026',
     tag: 'Lokakarya',
-    read: '4 menit',
+    status: 'Review',
+    views: '—',
   },
   {
     title: 'Rekap studi banding ke Himpunan Teknik Elektro',
     author: 'Salsabila Putri',
     date: '19 Okt 2026',
     tag: 'Organisasi',
-    read: '5 menit',
+    status: 'Draft',
+    views: '—',
+  },
+  {
+    title: 'Panduan penulisan abstrak untuk simposium internal',
+    author: 'Bagas Nurwanto',
+    date: '16 Okt 2026',
+    tag: 'Akademik',
+    status: 'Published',
+    views: '842',
   },
 ]
 
@@ -55,19 +63,19 @@ export const events = [
 export const navGroups = [
   {
     label: 'Ringkasan',
-    items: [{ id: 'overview', name: 'Ikhtisar', icon: 'layout-dashboard' }],
+    items: [{ id: 'overview', name: 'Ikhtisar', icon: 'overview' }],
   },
   {
     label: 'Konten',
     items: [
-      { id: 'members', name: 'Direktori anggota', icon: 'users', count: '428' },
-      { id: 'articles', name: 'Berita & artikel', icon: 'news', count: '96' },
-      { id: 'events', name: 'Acara & lokakarya', icon: 'calendar-event' },
-      { id: 'repo', name: 'Repositori', icon: 'book-2' },
+      { id: 'members', name: 'Data anggota', icon: 'members', count: '1.420' },
+      { id: 'articles', name: 'Berita & publikasi', icon: 'articles', count: '96' },
+      { id: 'events', name: 'Agenda & acara', icon: 'events' },
+      { id: 'repo', name: 'Repositori ilmiah', icon: 'repo' },
     ],
   },
   {
     label: 'Sistem',
-    items: [{ id: 'settings', name: 'Pengaturan', icon: 'settings' }],
+    items: [{ id: 'settings', name: 'Pengaturan sistem', icon: 'settings' }],
   },
 ]

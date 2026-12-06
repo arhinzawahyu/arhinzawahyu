@@ -1,34 +1,37 @@
-# Forkom Informatika — Panel Arsip
+# Forkom Informatika — Portal Ekosistem
 
-Panel pengurus Forum Komunikasi Informatika: direktori anggota, berita dan artikel, agenda acara, dan
-repositori dalam satu tempat. Dibangun sebagai antarmuka kerja, bukan halaman pemasaran.
+Portal ekosistem dan manajemen arsip Forum Komunikasi Informatika: direktori anggota, publikasi CMS,
+agenda acara, dan repositori ilmiah.
 
-![React](https://img.shields.io/badge/React-18-171A1F?style=flat-square&logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-171A1F?style=flat-square&logo=vite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-3-171A1F?style=flat-square&logo=tailwindcss&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-171A1F?style=flat-square)
+![React](https://img.shields.io/badge/React-18-0B1020?style=flat-square&logo=react&logoColor=00A3FF)
+![Vite](https://img.shields.io/badge/Vite-6-0B1020?style=flat-square&logo=vite&logoColor=00A3FF)
+![Tailwind](https://img.shields.io/badge/Tailwind-3-0B1020?style=flat-square&logo=tailwindcss&logoColor=00A3FF)
+![License](https://img.shields.io/badge/license-MIT-0B1020?style=flat-square)
 
-## Isi
+## Fitur
 
-- **Masuk** — formulir akun kampus, pemilih mode demo (pengurus / anggota), tautan dokumen hukum.
-- **Ikhtisar** — satu grafik pertumbuhan anggota, tiga angka pendukung, log aktivitas, agenda dengan
-  keterisian kursi, tulisan terbaru.
-- **Direktori anggota** — tabel enam baris contoh dengan status aktif/cuti.
-- **Repositori & pengaturan** — daftar arsip berkas dan preferensi notifikasi.
-- **Pencarian cepat** — `Cmd/Ctrl + K`, navigasi papan ketik, membuka bagian atau aksi.
-- **Dokumen hukum** — ketentuan layanan dan kebijakan privasi tersedia sebagai panel, bukan tautan mati.
+- **Masuk liquid glass** — kartu kaca di atas dua orb ambient, animasi Lottie simpul jaringan, anotasi
+  Rough Notation, pemilih peran Mahasiswa / Pengurus CMS.
+- **Ikhtisar** — empat kartu KPI dengan hover glow, grafik pertumbuhan 12 bulan, log aktivitas.
+- **Publikasi CMS** — tabel draf, tinjauan, dan terbit dengan badge status.
+- **Direktori anggota** — tabel data dengan avatar, divisi, angkatan, status.
+- **Agenda** — keterisian kursi dengan bilah gradasi.
+- **Repositori & pengaturan** — arsip berkas dan preferensi notifikasi.
+- **Pencarian cepat** — `Cmd/Ctrl + K`, navigasi papan ketik, aksi langsung.
+- **Dokumen hukum** — ketentuan layanan dan kebijakan privasi dalam panel, bukan tautan mati.
 
 ## Tumpukan
 
 | Lapis | Pilihan |
 | --- | --- |
 | Kerangka | React 18 + Vite 6 |
-| Gaya | Tailwind CSS 3 (token di `tailwind.config.js`) |
-| Gerak | Framer Motion (satu kurva, 0.14–0.24 s) |
-| Gulir halus | Lenis, dibatasi pada kolom dan kanvas |
-| Ikon | Tabler Icons, 1 ukuran, 1 tebal garis |
-| Anotasi | Rough Notation, satu kali di halaman masuk |
-| Huruf | Instrument Sans, Instrument Serif, IBM Plex Mono |
+| Gaya | Tailwind CSS 3, token di `tailwind.config.js` |
+| Gerak | Framer Motion, satu kurva, 0.16–0.5 s |
+| Gulir halus | Lenis pada kanvas dashboard |
+| Ikon | Lucide, stroke 1.5 |
+| Anotasi | Rough Notation, cyan `#00A3FF` |
+| Animasi | Lottie (`src/assets/nodes.json`) |
+| Huruf | Plus Jakarta Sans, IBM Plex Mono untuk angka |
 
 ## Menjalankan
 
@@ -38,8 +41,8 @@ npm run dev      # http://localhost:5173
 npm run build    # keluaran ke dist/
 ```
 
-Mode demo: halaman masuk menerima email dan kata sandi apa pun (minimal 6 karakter). Untuk membuka
-langsung panel pengurus tanpa formulir, tambahkan `?as=admin` atau `?as=member` pada URL.
+Mode demo: email dan kata sandi apa pun (minimal 6 karakter) diterima. Untuk membuka langsung, pakai
+`?as=admin` atau `?as=member`.
 
 ## Struktur
 
@@ -48,23 +51,19 @@ index.html
 src/
   main.jsx        titik masuk
   App.jsx         peralihan masuk <-> panel, status peran
-  Login.jsx       halaman masuk + panel dokumen hukum
-  Dashboard.jsx   sidebar, topbar, kanvas, grafik, palet perintah
-  ui.jsx          ikon, nomor arsip, avatar, modal, merek
-  data.js         data contoh (anggota, artikel, acara, repositori)
-  index.css       token, komponen dasar, kerangka pemuatan
+  Login.jsx       halaman masuk, Lottie, panel dokumen hukum
+  Dashboard.jsx   sidebar kaca, topbar, kanvas, grafik, palet perintah
+  ui.jsx          ikon, avatar, badge, orb ambient, modal
+  data.js         data contoh (anggota, publikasi, acara, repositori)
+  assets/nodes.json  animasi Lottie simpul jaringan
+  index.css       token, komponen kaca, kerangka pemuatan
 ```
 
-## Arah desain
+## Arah visual
 
-Panel ini menghindari pola yang membuat antarmuka terlihat dihasilkan mesin: latar krem hangat
-`#F4F3EE`, bukan putih murni; satu warna aksen kobal `#1B46C2` yang dipakai hemat; garis rambut 1px
-sebagai pembentuk kedalaman, bukan bayangan tebal; tanpa gradasi teks, tanpa bola cahaya, tanpa kaca
-buram. Kekayaan visual ditaruh di isi: grafik anggota yang digambar tangan, tipografi editorial pada
-kartu artikel, dan nomor arsip monospace sebagai penanda bagian.
-
-`ponytail:` animasi Lottie belum dipakai karena tidak ada berkas animasi di repositori. Tambahkan
-`lottie-react` beserta satu berkas `.json` bila ilustrasi gerak diperlukan di halaman masuk.
+Ultra-dark `#05070E` dengan dua sumber cahaya (cyan `#00A3FF`, violet `#9D00FF`) yang hanya hidup di
+orb latar dan aksen. Panel memakai kaca asli: `rgba(13,18,36,0.65)` + `backdrop-blur(28px)` + rim 1px
+`rgba(255,255,255,0.09)`. Kedalaman dari lapisan permukaan, bukan bayangan hitam tebal.
 
 ## Lisensi
 
