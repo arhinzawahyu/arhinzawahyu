@@ -1,13 +1,49 @@
 export const period = 'Oktober 2026'
 
 export const metrics = [
-  { key: 'members', label: 'Total anggota aktif', value: '1.420', delta: '+86', vs: 'vs September', note: '31 bergabung, 9 nonaktif' },
-  { key: 'pubs', label: 'Publikasi draf & terbit', value: '96', delta: '+18', vs: 'vs September', note: '12 draf, 4 menunggu tinjauan' },
-  { key: 'events', label: 'Acara & partisipan', value: '1.240', delta: '+210', vs: 'vs September', note: '6 acara, 2 lokakarya' },
-  { key: 'uptime', label: 'Status server', value: '99,9%', delta: 'stabil', vs: '30 hari', note: 'Satu insiden, 8 menit' },
+  {
+    key: 'members',
+    label: 'Anggota terdaftar',
+    value: '2.840',
+    delta: '+12,4%',
+    vs: 'vs bulan lalu',
+    note: 'Mahasiswa aktif dan alumni terverifikasi',
+    spark: [18, 24, 21, 30, 28, 36, 41, 52],
+    tone: 'cyan',
+  },
+  {
+    key: 'pubs',
+    label: 'Draf & artikel terbit',
+    value: '148',
+    delta: '+9',
+    vs: 'vs bulan lalu',
+    note: '21 draf, 7 menunggu tinjauan redaksi',
+    spark: [12, 15, 14, 19, 17, 24, 26, 32],
+    tone: 'violet',
+  },
+  {
+    key: 'events',
+    label: 'Agenda mendatang',
+    value: '6',
+    delta: '4 internal',
+    vs: '2 lokakarya',
+    note: 'Kursi terisi rata-rata 74%',
+    spark: [8, 9, 11, 10, 12, 14, 13, 16],
+    tone: 'cyan',
+  },
+  {
+    key: 'uptime',
+    label: 'Health server & basis data',
+    value: '99,9%',
+    delta: 'optimal',
+    vs: '30 hari',
+    note: 'Satu insiden, total 8 menit henti',
+    spark: [22, 20, 23, 21, 24, 23, 25, 24],
+    tone: 'violet',
+  },
 ]
 
-export const growth = [912, 968, 1004, 1031, 1088, 1126, 1170, 1194, 1238, 1290, 1334, 1420]
+export const growth = [1820, 1936, 2008, 2062, 2176, 2252, 2340, 2388, 2476, 2580, 2668, 2840]
 
 export const activities = [
   { actor: 'Nadia Prameswari', initials: 'NP', action: 'menerbitkan artikel', target: 'Panduan magang semester gasal', time: '12 menit lalu', kind: 'Artikel' },
@@ -25,8 +61,6 @@ export const cmsRows = [
     tag: 'Kurikulum',
     status: 'Published',
     views: '1.284',
-    excerpt:
-      'Tiga alumni menceritakan bagian dasar yang masih mereka pakai setiap hari di pekerjaan, dari antrean tugas sampai pembacaan log.',
   },
   {
     title: 'Catatan lokakarya Git: 31 peserta, 9 konflik merge',
@@ -68,14 +102,14 @@ export const navGroups = [
   {
     label: 'Konten',
     items: [
-      { id: 'members', name: 'Data anggota', icon: 'members', count: '1.420' },
-      { id: 'articles', name: 'Berita & publikasi', icon: 'articles', count: '96' },
+      { id: 'members', name: 'Database anggota', icon: 'members', count: '2.840' },
+      { id: 'articles', name: 'CMS publikasi', icon: 'articles', count: '148' },
       { id: 'events', name: 'Agenda & acara', icon: 'events' },
-      { id: 'repo', name: 'Repositori ilmiah', icon: 'repo' },
+      { id: 'repo', name: 'Repositori riset', icon: 'repo' },
     ],
   },
   {
     label: 'Sistem',
-    items: [{ id: 'settings', name: 'Pengaturan sistem', icon: 'settings' }],
+    items: [{ id: 'settings', name: 'Konfigurasi sistem', icon: 'settings' }],
   },
 ]

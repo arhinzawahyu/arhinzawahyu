@@ -1,24 +1,24 @@
 # Forkom Informatika — Portal Ekosistem
 
-Portal ekosistem dan manajemen arsip Forum Komunikasi Informatika: direktori anggota, publikasi CMS,
-agenda acara, dan repositori ilmiah.
+Portal resmi dan manajemen arsip Forum Komunikasi Informatika: database anggota, publikasi CMS, agenda,
+dan repositori riset dalam satu panel.
 
-![React](https://img.shields.io/badge/React-18-0B1020?style=flat-square&logo=react&logoColor=00A3FF)
-![Vite](https://img.shields.io/badge/Vite-6-0B1020?style=flat-square&logo=vite&logoColor=00A3FF)
-![Tailwind](https://img.shields.io/badge/Tailwind-3-0B1020?style=flat-square&logo=tailwindcss&logoColor=00A3FF)
-![License](https://img.shields.io/badge/license-MIT-0B1020?style=flat-square)
+![React](https://img.shields.io/badge/React-18-F8FAFC?style=flat-square&logo=react&logoColor=0066FF)
+![Vite](https://img.shields.io/badge/Vite-6-F8FAFC?style=flat-square&logo=vite&logoColor=0066FF)
+![Tailwind](https://img.shields.io/badge/Tailwind-3-F8FAFC?style=flat-square&logo=tailwindcss&logoColor=0066FF)
+![License](https://img.shields.io/badge/license-MIT-F8FAFC?style=flat-square)
 
 ## Fitur
 
-- **Masuk liquid glass** — kartu kaca di atas dua orb ambient, animasi Lottie simpul jaringan, anotasi
-  Rough Notation, pemilih peran Mahasiswa / Pengurus CMS.
-- **Ikhtisar** — empat kartu KPI dengan hover glow, grafik pertumbuhan 12 bulan, log aktivitas.
-- **Publikasi CMS** — tabel draf, tinjauan, dan terbit dengan badge status.
-- **Direktori anggota** — tabel data dengan avatar, divisi, angkatan, status.
-- **Agenda** — keterisian kursi dengan bilah gradasi.
-- **Repositori & pengaturan** — arsip berkas dan preferensi notifikasi.
-- **Pencarian cepat** — `Cmd/Ctrl + K`, navigasi papan ketik, aksi langsung.
-- **Dokumen hukum** — ketentuan layanan dan kebijakan privasi dalam panel, bukan tautan mati.
+- **Masuk split-bento** — kolom kiri menampilkan merek, simpul Lottie, dua kartu mini mengambang, dan
+  kutipan; kolom kanan formulir kaca dengan tab Mahasiswa / Pengurus CMS, tampilkan kata sandi, dan SSO.
+- **Ikhtisar** — empat kartu KPI kaca dengan sparkline cyan/violet, grafik pertumbuhan 12 bulan, log
+  aktivitas.
+- **Publikasi CMS** — tabel draf, tinjauan, terbit dengan lencana status.
+- **Database anggota** — tabel nama, divisi, angkatan, status.
+- **Agenda, repositori, konfigurasi** — kursi acara, arsip berkas, preferensi notifikasi.
+- **Pencarian cepat** — `Cmd/Ctrl + K`, navigasi papan ketik.
+- **Dokumen hukum** — ketentuan layanan dan kebijakan privasi dalam panel.
 
 ## Tumpukan
 
@@ -26,12 +26,12 @@ agenda acara, dan repositori ilmiah.
 | --- | --- |
 | Kerangka | React 18 + Vite 6 |
 | Gaya | Tailwind CSS 3, token di `tailwind.config.js` |
-| Gerak | Framer Motion, satu kurva, 0.16–0.5 s |
+| Gerak | Framer Motion |
 | Gulir halus | Lenis pada kanvas dashboard |
 | Ikon | Lucide, stroke 1.5 |
-| Anotasi | Rough Notation, cyan `#00A3FF` |
+| Anotasi | Rough Notation, `#0066FF` dan `#D946EF` |
 | Animasi | Lottie (`src/assets/nodes.json`) |
-| Huruf | Plus Jakarta Sans, IBM Plex Mono untuk angka |
+| Huruf | Plus Jakarta Sans, IBM Plex Mono |
 
 ## Menjalankan
 
@@ -41,29 +41,30 @@ npm run dev      # http://localhost:5173
 npm run build    # keluaran ke dist/
 ```
 
-Mode demo: email dan kata sandi apa pun (minimal 6 karakter) diterima. Untuk membuka langsung, pakai
-`?as=admin` atau `?as=member`.
+Mode demo: email dan kata sandi apa pun (minimal 6 karakter) diterima. Buka langsung dengan `?as=admin`
+atau `?as=member`.
 
 ## Struktur
 
 ```
 index.html
 src/
-  main.jsx        titik masuk
-  App.jsx         peralihan masuk <-> panel, status peran
-  Login.jsx       halaman masuk, Lottie, panel dokumen hukum
-  Dashboard.jsx   sidebar kaca, topbar, kanvas, grafik, palet perintah
-  ui.jsx          ikon, avatar, badge, orb ambient, modal
-  data.js         data contoh (anggota, publikasi, acara, repositori)
-  assets/nodes.json  animasi Lottie simpul jaringan
-  index.css       token, komponen kaca, kerangka pemuatan
+  main.jsx         titik masuk
+  App.jsx          peralihan masuk <-> panel, status peran
+  Login.jsx        halaman masuk split-bento, Lottie, panel dokumen hukum
+  Dashboard.jsx    sidebar kaca, topbar, kanvas, grafik, palet perintah
+  ui.jsx           ikon, avatar, lencana, orb ambient, modal
+  data.js          data contoh (anggota, publikasi, acara, repositori)
+  assets/nodes.json   animasi Lottie simpul jaringan
+  index.css        token, komponen kaca, kerangka pemuatan
 ```
 
 ## Arah visual
 
-Ultra-dark `#05070E` dengan dua sumber cahaya (cyan `#00A3FF`, violet `#9D00FF`) yang hanya hidup di
-orb latar dan aksen. Panel memakai kaca asli: `rgba(13,18,36,0.65)` + `backdrop-blur(28px)` + rim 1px
-`rgba(255,255,255,0.09)`. Kedalaman dari lapisan permukaan, bukan bayangan hitam tebal.
+Ice white `#F8FAFC` dengan dua sumber cahaya difus (cyan `rgba(0,163,255,0.16)`, violet
+`rgba(189,0,255,0.11)`). Panel kaca putih `rgba(255,255,255,0.72)` dengan `blur(24px)`, rim specular 1px,
+dan bayangan biru bertingkat. Aksen gradasi `#0066FF → #4338CA → #9333EA` hanya pada aksi utama dan
+indikator aktif.
 
 ## Lisensi
 
